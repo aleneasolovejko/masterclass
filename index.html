@@ -485,7 +485,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
           <h2>Забери місце <em>і отримай мій гайд по сценаріях</em></h2>
           <p>Цей гайд я використовую для своїх клієнтів, і він дає їм мільйонні охоплення!</p>
         </div>
-        <div class="ptimer" data-deadline><b data-b="m">20</b><span>:</span><b data-b="s">00</b></div>
+        <div class="ptimer" data-deadline><b data-b="m">10</b><span>:</span><b data-b="s">00</b></div>
         <a class="pill gold" href="#register">Забрати місце і гайд <span class="ar">→</span></a>
       </div>
     </div>
@@ -851,7 +851,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
     <div class="wrap">
       <span class="eye rv">5 грудня · наживо</span>
       <h2 class="rv"><span class="first">Забронюй</span> <em>місце</em></h2>
-      <div class="ptimer" data-deadline><b data-b="m">20</b><span>:</span><b data-b="s">00</b></div>
+      <div class="ptimer" data-deadline><b data-b="m">10</b><span>:</span><b data-b="s">00</b></div>
       <a class="pill gold" href="#register">Забрати моє безкоштовне місце <span class="ar">→</span></a>
     </div>
   </section>
@@ -933,8 +933,8 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 
   const pad = n => String(n).padStart(2,'0');
   let t0=null; try{t0=+localStorage.getItem('mk_t0')}catch(_){}
-  if(!t0||Date.now()-t0>20*60000){t0=Date.now(); try{localStorage.setItem('mk_t0',t0)}catch(_){}}
-  const bonusEnd = new Date(t0+20*60000);
+  if(!t0||Date.now()-t0>10*60000){t0=Date.now(); try{localStorage.setItem('mk_t0',t0)}catch(_){}}
+  const bonusEnd = new Date(t0+10*60000);
   function tick(){
     const s = Math.max(0, Math.floor((bonusEnd - Date.now())/1000));
     const v = {m:pad(Math.floor(s/60)), s:pad(s%60)};
