@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сценарій на мільйон · гайд Alena Solovejko</title>
+<meta name="description" content="Гайд Alena Solovejko: як писати сценарії рілс, які приводять клієнтів. 7 простих кроків від ідеї до готового сценарію">
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-300-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--paper:#f7f0e4;--card:#fffaf2;--ink:#21161a;--soft:#6f6266;--line:#e3d6c3;--wine:#6b1e2a;--wine-d:#3d0f17;--gold:#b08d57;--gold-l:#e3cb98}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.7 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.25;margin:0}
+h1 em,h2 em,h3 em{color:var(--wine);font-style:italic}
+p{margin:0 0 14px}
+b,strong{font-weight:400;color:var(--wine)}
+a{color:var(--wine)}
+.top{position:sticky;top:0;z-index:20;background:rgba(247,240,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:"Playfair Display",serif;font-size:19px;text-decoration:none;color:var(--ink)}
+.logo em{color:var(--wine)}
+.toc-btn{border:1px solid var(--gold);background:none;border-radius:999px;padding:7px 16px;font:300 14px "IBM Plex Sans";color:var(--ink);cursor:pointer}
+.toc{display:none;position:fixed;inset:58px 0 0;z-index:19;background:var(--paper);overflow:auto;padding:20px 0 40px}
+.toc.on{display:block}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:"Playfair Display",serif;font-size:20px}
+.toc a span{font:400 13px "IBM Plex Sans";color:var(--gold);min-width:26px}
+.hero{padding:56px 0 40px;text-align:center}
+.eye{display:inline-block;font:400 12px "IBM Plex Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,9vw,62px);line-height:1.15}
+.hero h1 em{display:block}
+.hero .lead{max-width:560px;margin:22px auto 0;font-size:18px;color:var(--soft)}
+.steps-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px auto 0;max-width:620px}
+.steps-mini a{border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;margin:10px 0 0}
+.intro p:last-child{margin:0}
+section.step{padding:56px 0 8px}
+.step-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.num{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:22px;color:var(--wine);background:var(--card)}
+.step-head h2{font-size:clamp(28px,6.5vw,40px);padding-top:4px}
+h3{font-size:23px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0}
+.card.wine{background:linear-gradient(160deg,var(--wine),var(--wine-d));border:none;color:#f3e7d6}
+.card.wine b{color:var(--gold-l)}
+.card.wine h3{color:#fff;margin-top:0}
+.card.gold{border-color:var(--gold);background:#fbf3e3}
+.label{display:block;font:400 12px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.card.wine .label{color:var(--gold-l)}
+.quote{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--wine);margin:0}
+.card.wine .quote{color:#fff}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+ul.check li::before{content:"✓";background:none;width:auto;height:auto;top:10px;left:2px;color:var(--wine)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mini h4{font:400 18px "Playfair Display",serif;margin:0 0 6px;color:var(--wine)}
+.mini p{font-size:15px;margin:0;color:var(--soft)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl th{font:400 12px "IBM Plex Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:#fbf3e3}
+.tbl td:first-child{font-family:"Playfair Display",serif;font-size:17px;color:var(--wine);white-space:nowrap}
+.ladder{margin:18px 0}
+.rung{display:flex;gap:14px;align-items:stretch;margin-bottom:8px}
+.rung .n{flex:none;width:44px;border-radius:14px;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:20px}
+.rung:nth-child(1) .n{background:#a88457}.rung:nth-child(2) .n{background:#98744a}.rung:nth-child(3) .n{background:#86583d}.rung:nth-child(4) .n{background:#763c32}.rung:nth-child(5) .n{background:#6b1e2a}.rung:nth-child(6) .n{background:#3d0f17}
+.rung .t{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rung .t b{display:block;font-family:"Playfair Display",serif;font-size:18px}
+.rung .t span{font-size:15px;color:var(--soft)}
+.split{display:flex;height:46px;border-radius:999px;overflow:hidden;margin:16px 0 8px;font-size:14px}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff}
+.flow{counter-reset:f;margin:16px 0}
+.flow .b{position:relative;padding:14px 16px 14px 60px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.flow .b::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;color:var(--wine)}
+.flow .b b{display:block;font-family:"Playfair Display",serif;font-size:18px}
+.flow .b span{font-size:15px;color:var(--soft)}
+.pill{display:inline-block;border-radius:999px;padding:14px 26px;text-decoration:none;font:400 16px "IBM Plex Sans"}
+.pill.fill{background:var(--wine);color:#f7f0e4}
+.pill.gold{background:linear-gradient(135deg,#e3cb98,#b08d57);color:#2a1014}
+.final{margin:64px 0 0;padding:56px 0;background:linear-gradient(160deg,var(--wine),var(--wine-d));color:#f3e7d6;text-align:center}
+.final h2{color:#fff;font-size:clamp(30px,7vw,44px)}
+.final h2 em{color:var(--gold-l)}
+.final p{max-width:540px;margin:18px auto 26px}
+footer{padding:26px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
+.src{font-size:13px;color:var(--soft)}
+@media (max-width:620px){
+  body{font-size:16px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .tbl{font-size:14px}.tbl th,.tbl td{padding:10px}
+  .tbl td:first-child{white-space:normal;font-size:15px}
+  .tbl{table-layout:fixed;font-size:13.5px}.tbl th,.tbl td{padding:9px 8px;overflow-wrap:break-word;}.tbl th{font-size:10.5px;letter-spacing:.06em}
+  .step-head{gap:14px}.num{width:46px;height:46px;font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Alena <em>Solovejko</em></a>
+    <button class="toc-btn" id="tocBtn">Зміст</button>
+  </div>
+</header>
+<nav class="toc" id="toc"><div class="wrap">
+  <a href="#s1"><span>01</span>Ситуативки замість болей</a>
+  <a href="#s2"><span>02</span>Де людина зараз</a>
+  <a href="#s3"><span>03</span>Де брати теми</a>
+  <a href="#s4"><span>04</span>Хук</a>
+  <a href="#s5"><span>05</span>Сценарій</a>
+  <a href="#s6"><span>06</span>Тригери</a>
+  <a href="#s7"><span>07</span>Заклик і перевірка</a>
+  <a href="#bonus"><span>✦</span>Бонус: що дивитися в статистиці</a>
+</div></nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eye">Гайд · Сценарій на мільйон</span>
+    <h1>Як писати рілс, <em>які приводять клієнтів</em></h1>
+    <p class="lead">7 простих кроків: від ідеї до готового сценарію, після якого люди не просто дивляться, а пишуть тобі в директ!</p>
+    <div class="steps-mini">
+      <a href="#s1">Ситуативки</a><a href="#s2">Сходи Ханта</a><a href="#s3">Теми</a><a href="#s4">Хук</a><a href="#s5">Сценарій</a><a href="#s6">Тригери</a><a href="#s7">Заклик</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="intro">
+    <span class="label">Привіт, я Алена</span>
+    <p>5+ років я пишу сценарії для клієнтів, і саме за цією системою мої рілс набрали 8 млн+ переглядів, а один запуск приніс $7 500 за 4 тижні.</p>
+    <p>Тут немає «просто знімай щодня» і танців під тренди. Тільки те, що я реально використовую. Читай по кроку, і вже після першого в тебе будуть ідеї для відео!</p>
+  </div>
+</div>
+
+<!-- КРОК 1 -->
+<section class="step" id="s1"><div class="wrap">
+  <div class="step-head"><div class="num">1</div><h2>Ситуативки <em>замість болей</em></h2></div>
+  <p>Класичний опис аудиторії звучить так: «хоче більше клієнтів», «боїться камери». Звучить правильно, але зняти з цього рілс неможливо, бо ніхто не впізнає себе в абстракції.</p>
+  <p>Тому замість болей ми шукаємо <b>ситуативки</b>. Це конкретна сцена з життя людини: де вона, що відчуває, що каже і що робить далі.</p>
+
+  <div class="grid2">
+    <div class="mini"><h4>Біль</h4><p>«Клієнти не цінують мою роботу»</p></div>
+    <div class="mini" style="border-color:var(--gold)"><h4>Ситуативка</h4><p>Пів на першу ночі, телефон вібрує. Голосове на 4 хвилини: «Зайко, а можна ще одну сторіс?» Очі печуть, а ти відкриваєш Canva</p></div>
+  </div>
+  <p>Відчуваєш різницю? У другому випадку людина думає «це ж я!» і дивиться далі.</p>
+
+  <h3>Три моменти, які треба зібрати</h3>
+  <table class="tbl">
+    <tr><th>Момент</th><th>Що спитати в клієнта</th><th>Що з цього зняти</th></tr>
+    <tr><td>Усвідомлення</td><td>«Що саме сталось, коли ви зрозуміли, що вам це потрібно?»</td><td>Рілс навколо цієї сцени</td></tr>
+    <tr><td>Вибір</td><td>«Чому ви пішли саме до цього спеціаліста?»</td><td>«На що дивитися, коли обираєш…»</td></tr>
+    <tr><td>Відмова</td><td>«Коли ви вирішили більше не користуватися послугою?»</td><td>Типові помилки і розчарування</td></tr>
+  </table>
+  <p>Шукай сцени в коментарях, директі, відгуках і чатах своєї ніші. Записуй дослівно, як говорять люди: ці фрази потім стануть твоїми хуками.</p>
+
+  <h3>Як розкласти одну ситуативку на рілс</h3>
+  <div class="grid3">
+    <div class="mini"><h4>До</h4><p>Перший момент, коли проблема дає про себе знати. Іде на початок, щоб людина впізнала себе</p></div>
+    <div class="mini"><h4>Зараз</h4><p>Проблема повторюється знову і знову. Поглиблює: «так, у мене так постійно»</p></div>
+    <div class="mini"><h4>Потім</h4><p>Що буде, якщо нічого не міняти. Іде в кінець, щоб з'явилась причина діяти</p></div>
+  </div>
+  <div class="card gold"><span class="label">Як писати сцену</span>
+    <ul class="clean">
+      <li>Починай з короткої фрази-хука, а не з опису</li>
+      <li>Додай час і місце: «неділя, 22:40, ноутбук пече коліна»</li>
+      <li>Опиши відчуття в тілі: «щоки горять», «у животі холодний камінець»</li>
+      <li>Встав живу пряму мову: те, що людина реально каже чи чує</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- КРОК 2 -->
+<section class="step" id="s2"><div class="wrap">
+  <div class="step-head"><div class="num">2</div><h2>Де людина <em>зараз</em></h2></div>
+  <p>Одна людина ще навіть не підозрює, що в неї проблема. Інша вже порівнює тебе з конкурентами. Якщо показати їм одне й те саме відео, не спрацює ні для кого. Тому є <b>сходи Ханта</b>: 6 сходинок, на яких може бути твій глядач.</p>
+  <div class="ladder">
+    <div class="rung"><div class="n">0</div><div class="t"><b>Проблеми немає</b><span>Живе в дискомфорті і думає, що так у всіх. Зачепи сценою, в якій вона себе впізнає</span></div></div>
+    <div class="rung"><div class="n">1</div><div class="t"><b>Проблема є</b><span>Вже бачить, що щось не так. Поясни причину</span></div></div>
+    <div class="rung"><div class="n">2</div><div class="t"><b>Шукає рішення</b><span>Пробує курси, рекламу, поради. Покажи шлях, який працює</span></div></div>
+    <div class="rung"><div class="n">3</div><div class="t"><b>Рішення знайдено</b><span>Порівнює варіанти. Поясни, чому саме твій спосіб</span></div></div>
+    <div class="rung"><div class="n">4</div><div class="t"><b>Сумніви</b><span>«А раптом у мене не вийде?» Зніми страхи кейсами і своєю історією</span></div></div>
+    <div class="rung"><div class="n">5</div><div class="t"><b>Покупка</b><span>Готова купити. Просто запроси</span></div></div>
+  </div>
+
+  <h3>Скільки якого контенту</h3>
+  <div class="split"><div style="flex:30;background:#b08d57">30%</div><div style="flex:50;background:#6b1e2a">50%</div><div style="flex:20;background:#3d0f17">20%</div></div>
+  <table class="tbl">
+    <tr><th>Тип</th><th>Сходинки</th><th>Навіщо</th></tr>
+    <tr><td>30% трафік</td><td>0</td><td>Широкі теми, які приводять нових людей</td></tr>
+    <tr><td>50% прогрів</td><td>1–4</td><td>Ведуть людину від «є проблема» до «готовий купити»: причини, кейси, твоя історія</td></tr>
+    <tr><td>20% лідген</td><td>5</td><td>Прямий заклик: кодове слово, запис, реєстрація</td></tr>
+  </table>
+  <p>На 10 рілс це 3 трафікових, 5 прогрівних і 2 з закликом. Забагато трафіку дає перегляди без продажів, а забагато продажів з'їдає довіру й охоплення.</p>
+</div></section>
+
+<!-- КРОК 3 -->
+<section class="step" id="s3"><div class="wrap">
+  <div class="step-head"><div class="num">3</div><h2>Де брати <em>теми</em></h2></div>
+  <p>Найсильніші рілс починаються не з твоєї експертної теми, а з чогось ширшого, що цікаво всім. І тільки потім звужуються до тебе. Це і є <b>воронка в одному відео</b>.</p>
+
+  <h3>Шукай ширшу тему</h3>
+  <p>Питай себе: частиною чого більшого є моя тема? Наприклад, твоя ціна → гроші й самооцінка → історія брендів, які знищили себе одним жартом. Великі теми, які чіпляють усіх: гроші, стосунки, здоров'я, історія, психологія, кіно, страхи.</p>
+
+  <h3>9 тем за 15 хвилин</h3>
+  <p>Постав свою головну тему в центр і заповни 9 клітинок. Верхній рядок дає охоплення, середній підписку, нижній продажі.</p>
+  <table class="tbl">
+    <tr><th></th><th>Минуле</th><th>Зараз</th><th>Майбутнє</th></tr>
+    <tr><td>Ширше</td><td>Історія явища</td><td>Що в світі зараз</td><td>Прогноз</td></tr>
+    <tr><td>Твоя тема</td><td>Як було раніше</td><td>Твоя експертиза</td><td>Що зміниться</td></tr>
+    <tr><td>Деталі</td><td>Старі рішення</td><td>Розбір по кроках</td><td>Нові рішення</td></tr>
+  </table>
+
+  <h3>Теми, які стають вірусними</h3>
+  <p>Збери 20–50 спірних тез, про які сперечаються у твоїй ніші:</p>
+  <ul class="clean">
+    <li><b>Табу:</b> про що в професії не прийнято говорити вголос, наприклад гроші</li>
+    <li><b>Шкідливі поради:</b> те, що всі радять, а воно не працює</li>
+    <li><b>Старе і нове:</b> що вже вважається минулим, а що новим стандартом</li>
+    <li><b>Конфлікти:</b> швидко проти якісно, дешево проти дорого</li>
+  </ul>
+  <p>Де шукати: тематичні чати, форуми, коментарі під постами інших експертів, новини твоєї ніші.</p>
+</div></section>
+
+<!-- КРОК 4 -->
+<section class="step" id="s4"><div class="wrap">
+  <div class="step-head"><div class="num">4</div><h2><em>Хук</em> на перші 3 секунди</h2></div>
+  <p>Instagram сам показує в статистиці, скільки людей перегорнули твій рілс у перші 3 секунди. Тобто хук вирішує, чи побачать решту твого відео взагалі.</p>
+  <p>Хук працює в трьох шарах одночасно: <b>текст на екрані</b>, <b>що ти кажеш</b> і <b>що відбувається в кадрі</b>.</p>
+
+  <h3>Три мегаформули</h3>
+  <div class="card"><span class="label">Абсурд</span><p>Загальноприйняте + «але» + дикий поворот</p><p class="quote">«Чим менше в тебе кейсів, тим легше продати перший продукт»</p></div>
+  <div class="card"><span class="label">Зрадник</span><p>«Я [професія], і я вважаю, що [професія] не потрібна» + пояснення, яке веде до твоєї логіки</p><p class="quote">«Я маркетолог, і я вважаю, що звіти з охопленнями треба викинути»</p></div>
+  <div class="card"><span class="label">Жертва</span><p>«Зі мною сталося погане, і це найкраще, що зі мною траплялося». Можна розкласти на серію відео</p><p class="quote">«Мені запропонували $1 000, а я відмовилась. І це було найкраще рішення»</p></div>
+
+  <h3>Формати, які провокують реакцію</h3>
+  <div class="grid2">
+    <div class="mini"><h4>Шкідлива порада</h4><p>«Чому я видалила контент-план, і продажі виросли»</p></div>
+    <div class="mini"><h4>Реверс експертності</h4><p>«Мій стажер навчив мене маркетингу краще за 10 років досвіду»</p></div>
+    <div class="mini"><h4>Парадокс</h4><p>Нелогічна на перший погляд теза, яку ти потім пояснюєш</p></div>
+    <div class="mini"><h4>Антитренд</h4><p>Заперечення того, що «обов'язково»: «я вимкнула таргет…»</p></div>
+    <div class="mini"><h4>Заперечення очевидного</h4><p>«Підписники не головне». Тільки з доказами!</p></div>
+    <div class="mini"><h4>Захист того, що хейтять</h4><p>Стати на бік того, що всі критикують, і пояснити чому</p></div>
+  </div>
+  <div class="card gold"><span class="label">Правило 80/20</span>
+    <p style="margin:0">80% звичайного контенту і 20% провокацій. У кожній провокації мають бути логіка й аргументи, а після різкого відео наступне має бути спокійним. Інакше люди перестануть тобі вірити.</p>
+  </div>
+</div></section>
+
+<!-- КРОК 5 -->
+<section class="step" id="s5"><div class="wrap">
+  <div class="step-head"><div class="num">5</div><h2>Сценарій: <em>воронка в одному відео</em></h2></div>
+  <p>Ось структура, за якою я пишу. Рілс починається з цікавої історії з іншого світу і поступово приводить людину до тебе.</p>
+  <div class="flow">
+    <div class="b"><b>Хук</b><span>Дивна історія з сильним людським тригером: кохання, сором, гроші, страх бути смішним</span></div>
+    <div class="b"><b>Деталі</b><span>2–3 живі факти: рік, ім'я, цифра, що відчували люди</span></div>
+    <div class="b"><b>Розрив</b><span>Несподіваний поворот: «а насправді…»</span></div>
+    <div class="b"><b>Назва прийому</b><span>Як це називається, і одразу простими словами</span></div>
+    <div class="b"><b>Міст</b><span>«А тепер ти…» і твоя ситуативка (До + Зараз), у якій глядач впізнає себе</span></div>
+    <div class="b"><b>Інсайт</b><span>Одна фраза, яку хочеться переслати</span></div>
+    <div class="b"><b>Висновки</b><span>2–3 коротких пункти, останній з жартом</span></div>
+    <div class="b"><b>Заклик</b><span>Одна дія: кодове слово або «збережи». Перед ним можна додати «Потім»</span></div>
+  </div>
+
+  <div class="card wine">
+    <h3>Приклад скелета</h3>
+    <ul class="clean" style="color:#f3e7d6">
+      <li><b>Хук:</b> «Одне речення коштувало йому 500 мільйонів фунтів»</li>
+      <li><b>Історія:</b> 1991 рік, власник ювелірної мережі Джеральд Ратнер жартує, що його товар дешевий, бо це мотлох. Акції обвалюються</li>
+      <li><b>Прийом:</b> ефект Ратнера, коли ти сам знецінюєш те, що продаєш</li>
+      <li><b>Міст:</b> «А тепер ти. "Ну… можна за $300, якщо що"»</li>
+      <li><b>Інсайт:</b> «Клієнт ніколи не оцінить тебе дорожче, ніж оцінюєш себе ти»</li>
+      <li><b>Висновки + заклик:</b> три пункти з жартом і кодове слово</li>
+    </ul>
+  </div>
+
+  <h3>Головне правило</h3>
+  <p>Спочатку обирай ситуативку, а вже під неї шукай історію з тією самою емоцією. Сором до сорому, страх до страху. Тоді перехід «а тепер ти» звучить природно, а не як стрибок з іншої теми.</p>
+
+  <div class="card"><span class="label">Перед тим як знімати, перевір текст</span>
+    <ul class="clean check">
+      <li>Говориш з однією людиною, на «ти»</li>
+      <li>Використовуєш її слова, а не терміни</li>
+      <li>Кожне складне слово пояснене простими словами</li>
+      <li>Немає «води» і фраз, які можна викинути без втрати змісту</li>
+      <li>Історичні факти й цифри перевірені за джерелами</li>
+      <li>Відео до 60–70 секунд</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- КРОК 6 -->
+<section class="step" id="s6"><div class="wrap">
+  <div class="step-head"><div class="num">6</div><h2><em>Тригери:</em> фінальний шар</h2></div>
+  <p>Тригер не замінює тему. Це спеція, яку додаєш у готовий сценарій, щоб він краще «зайшов». Одного-двох на рілс достатньо.</p>
+  <table class="tbl">
+    <tr><th>Тригер</th><th>Як звучить</th></tr>
+    <tr><td>Розрив цікавості</td><td>«Є одне питання, після якого клієнт сам називає бюджет»</td></tr>
+    <tr><td>Незавершене</td><td>«Три помилки в ціні. Третя тебе здивує»</td></tr>
+    <tr><td>Перевірка знань</td><td>«Думаєш, клієнт платить тобі за охоплення? Зараз перевіримо»</td></tr>
+    <tr><td>Протиріччя</td><td>«Хочеш більше заробляти, але купуєш ще один курс»</td></tr>
+    <tr><td>Страх втрати</td><td>«Ти втрачаєш $700 щомісяця, поки береш $300»</td></tr>
+    <tr><td>Одне рішення</td><td>«Забудь таргет і монтаж. Тобі потрібна одна річ»</td></tr>
+    <tr><td>Свої і чужі</td><td>«Є ті, хто продає години, і ті, хто продає результат»</td></tr>
+    <tr><td>Ореол</td><td>Одна вражаюча цифра: «56 заявок за 4 тижні»</td></tr>
+    <tr><td>«Тепер побачиш всюди»</td><td>«Після цього відео ти помічатимеш, скільки працюєш безкоштовно»</td></tr>
+    <tr><td>Взаємність</td><td>Дати користь безкоштовно, потім попросити дію</td></tr>
+  </table>
+  <p>Межа одна: жодного страху смерті, образ і тиску на вразливих людей.</p>
+</div></section>
+
+<!-- КРОК 7 -->
+<section class="step" id="s7"><div class="wrap">
+  <div class="step-head"><div class="num">7</div><h2>Заклик <em>і перевірка</em></h2></div>
+  <p>Наприкінці рілс проси <b>одну</b> дію. Не «підпишись, постав лайк, напиши в коментарях і перейди за посиланням», а щось одне:</p>
+  <ul class="clean">
+    <li>написати кодове слово в директ і отримати матеріал;</li>
+    <li>зберегти, щоб повернутися пізніше;</li>
+    <li>переслати тому, кому це потрібно.</li>
+  </ul>
+  <p>Кодове слово підбирай під сходинку, на якій рілс залишив людину. Якщо вона тільки впізнала проблему, давай корисний матеріал. Якщо вже готова, веди на запис чи реєстрацію.</p>
+
+  <h3>Чому відео дивляться, але не пишуть</h3>
+  <table class="tbl">
+    <tr><th>Є</th><th>Але</th></tr>
+    <tr><td>Контент</td><td>Немає зрозумілого заклику</td></tr>
+    <tr><td>Охоплення</td><td>Нікуди вести людей</td></tr>
+    <tr><td>Лід-магніт</td><td>Він слабкий або не про біль</td></tr>
+    <tr><td>Продукт</td><td>Не збігається з тим, що обіцяє контент</td></tr>
+  </table>
+  <p>Проблема майже ніколи не в тому, що «органіка не працює». Найчастіше система зібрана неправильно в одному з цих місць.</p>
+</div></section>
+
+<!-- БОНУС -->
+<section class="step" id="bonus"><div class="wrap">
+  <div class="step-head"><div class="num">✦</div><h2>Бонус: <em>що дивитися в статистиці</em></h2></div>
+  <p>Голова Instagram Адам Моссері прямо назвав три сигнали, які найбільше впливають на те, кому покажуть твій рілс: <b>час перегляду</b>, <b>лайки на охоплення</b> і <b>пересилання на охоплення</b>. Лайки трохи важливіші для твоїх підписників, а пересилання для нових людей.</p>
+  <div class="grid3">
+    <div class="mini"><h4>Пропуски</h4><p>Скільки людей пішли в перші 3 секунди. Високий показник означає слабкий хук</p></div>
+    <div class="mini"><h4>Утримання</h4><p>Де саме глядачі йдуть. У цьому місці сценарій «провисає»</p></div>
+    <div class="mini"><h4>Пересилання</h4><p>Скільки разів рілс переслали в директ. Головний сигнал для нових людей</p></div>
+  </div>
+  <div class="card gold"><span class="label">Що зрізає охоплення</span>
+    <ul class="clean">
+      <li>перезалиті чужі відео без своєї доданої цінності</li>
+      <li>водяні знаки інших додатків</li>
+      <li>погана якість відео</li>
+    </ul>
+    <p style="margin:12px 0 0">Ідею можна брати в інших, а знімати треба по-своєму: зі своїм поглядом, прикладом і голосом.</p>
+  </div>
+  <p class="src">Джерело: Social Media Today, «Instagram shares algorithm insights», 2025.</p>
+</div></section>
+</main>
+
+<section class="final">
+  <div class="wrap">
+    <span class="eye" style="color:var(--gold-l)">Що далі</span>
+    <h2>Хочеш, щоб я показала, <em>як це працює саме у твоєму блозі?</em></h2>
+    <p>На майстер-класі я розберу, як з того, що ти вже знаєш, зробити свій продукт і продавати його через рілс. Наживо і з відповідями на твої питання!</p>
+    <a class="pill gold" href="../#register">Забрати місце на майстер-класі →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Alena Solovejko · <a href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener">Instagram</a></div>
+</footer>
+
+<script>
+{
+  const b=document.getElementById('tocBtn'),t=document.getElementById('toc');
+  b.addEventListener('click',()=>{t.classList.toggle('on');b.textContent=t.classList.contains('on')?'Закрити':'Зміст'});
+  t.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{t.classList.remove('on');b.textContent='Зміст'}));
+  const re=/(^|[\s(«])([А-ЯІЇЄҐа-яіїєґA-Za-z'’]{1,2})[ \t\n]+/g;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){if(n.parentNode.closest('script,style'))continue;let s=n.nodeValue,p;do{p=s;s=s.replace(re,'$1$2 ')}while(s!==p);n.nodeValue=s.replace(/([А-ЯІЇЄҐа-яіїєґ])-([А-ЯІЇЄҐа-яіїєґ])/g,'$1‑$2')}
+}
+</script>
+</body>
+</html>

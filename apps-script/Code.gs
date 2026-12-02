@@ -17,6 +17,7 @@ const SETTINGS = {
   TITLE: 'Майстер-клас Alena Solovejko',
   SENDER_NAME: 'Alena Solovejko',
   INSTAGRAM: 'https://instagram.com/aleneasolovejko',
+  GUIDE_LINK: 'https://aleneasolovejko.github.io/masterclass/guide/',
   SHEET_NAME: 'Анкети'
 };
 /* ====================================== */
@@ -102,7 +103,8 @@ function sendConfirmation_(name, email, ticketId) {
       'Запису не буде, тож додай ефір у календар, щоб не пропустити.',
       'Посилання на ефір: <a href="' + SETTINGS.ZOOM_LINK + '">' + SETTINGS.ZOOM_LINK + '</a>',
       'Номер твого квитка: <b>' + ticketId + '</b>',
-      'Я ще нагадаю тобі за добу і за годину до початку.'
+      'Я ще нагадаю тобі за добу і за годину до початку.',
+      'А поки тримай мій подарунок, гайд «Сценарій на мільйон»: <a href="' + SETTINGS.GUIDE_LINK + '">' + SETTINGS.GUIDE_LINK + '</a>'
     ], { text: 'Додати в календар', url: calendarLink_() })
   });
 }
