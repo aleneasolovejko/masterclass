@@ -1,0 +1,147 @@
+/**
+ * Майстер-клас Alena Solovejko: анкети в Google-таблицю + листи автоматично.
+ *
+ * Що робить:
+ *  1. Кожну анкету з сайту записує новим рядком у таблицю (це і є твоя CRM).
+ *  2. Одразу надсилає людині лист-підтвердження з датою і посиланням на Zoom.
+ *  3. За добу і за годину до ефіру надсилає нагадування з посиланням на Zoom.
+ *
+ * Міняй тільки блок НАЛАШТУВАННЯ нижче.
+ */
+
+/* ============ НАЛАШТУВАННЯ ============ */
+const SETTINGS = {
+  ZOOM_LINK: 'ВСТАВ_СЮДИ_ПОСИЛАННЯ_НА_ZOOM',
+  START: '2026-12-19T19:00:00+02:00',      // старт за Києвом
+  DATE_TEXT: '19 грудня, субота, о 19:00 за Києвом',
+  TITLE: 'Майстер-клас Alena Solovejko',
+  SENDER_NAME: 'Alena Solovejko',
+  INSTAGRAM: 'https://instagram.com/aleneasolovejko',
+  SHEET_NAME: 'Анкети'
+};
+/* ====================================== */
+
+const HEADERS = [
+  'Дата реєстрації', 'Ім\'я', 'Email', 'Телефон', 'Instagram', 'Чим займається',
+  'Як заробляє зараз', 'Якого результату хоче', 'Що заважає',
+  'Квиток', 'Статус', 'Нотатки', 'Нагадування за добу', 'Нагадування за годину', 'Сторінка'
+];
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SETTINGS.SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(SETTINGS.SHEET_NAME);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    // випадаючий список статусів для CRM
+    const rule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(['Зареєструвався', 'Прийшов на ефір', 'Не прийшов', 'Купив інтенсив', 'Персональна пропозиція', 'Відмова'], true)
+      .build();
+    sh.getRange(2, 11, 1000, 1).setDataValidation(rule);
+  }
+  return sh;
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const d = JSON.parse(e.postData.contents || '{}');
+    if (!d.email || !d.name) return json_({ ok: false, error: 'no data' });
+    const ticketId = 'MK-' + Utilities.getUuid().slice(0, 8).toUpperCase();
+    sheet_().appendRow([
+      new Date(), d.name, d.email, d.phone || '', d.instagram || '', d.niche || '',
+      d.q_situation || '', d.q_result || '', d.q_obstacle || '',
+      ticketId, 'Зареєструвався', '', '', '', d.page || ''
+    ]);
+    sendConfirmation_(d.name, d.email, ticketId);
+    return json_({ ok: true, ticketId: ticketId });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function calendarLink_() {
+  const start = new Date(SETTINGS.START);
+  const end = new Date(start.getTime() + 90 * 60000);
+  const z = d => Utilities.formatDate(d, 'UTC', "yyyyMMdd'T'HHmmss'Z'");
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(SETTINGS.TITLE)
+    + '&dates=' + z(start) + '/' + z(end)
+    + '&details=' + encodeURIComponent('Посилання на ефір: ' + SETTINGS.ZOOM_LINK);
+}
+
+function letter_(name, lines, button) {
+  const p = lines.map(t => '<p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#21161a">' + t + '</p>').join('');
+  const btn = button
+    ? '<p style="margin:24px 0"><a href="' + button.url + '" style="background:#6B1E2A;color:#F7F0E4;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px;display:inline-block">' + button.text + '</a></p>'
+    : '';
+  return '<div style="background:#F7F0E4;padding:32px 20px;font-family:Arial,sans-serif">'
+    + '<div style="max-width:520px;margin:0 auto;background:#fffaf2;border:1px solid #B08D57;border-radius:20px;padding:28px">'
+    + '<p style="font-family:Georgia,serif;font-size:22px;margin:0 0 18px;color:#6B1E2A">Привіт, ' + name + '!</p>'
+    + p + btn
+    + '<p style="margin:24px 0 0;font-size:14px;color:#7a6a5c">Алена<br><a href="' + SETTINGS.INSTAGRAM + '" style="color:#B08D57">Instagram</a></p>'
+    + '</div></div>';
+}
+
+function sendConfirmation_(name, email, ticketId) {
+  MailApp.sendEmail({
+    to: email,
+    name: SETTINGS.SENDER_NAME,
+    subject: 'Твоє місце на майстер-класі заброньоване!',
+    htmlBody: letter_(name, [
+      'Ти в списку! Майстер-клас пройде <b>' + SETTINGS.DATE_TEXT + '</b>.',
+      'Запису не буде, тож додай ефір у календар, щоб не пропустити.',
+      'Посилання на ефір: <a href="' + SETTINGS.ZOOM_LINK + '">' + SETTINGS.ZOOM_LINK + '</a>',
+      'Номер твого квитка: <b>' + ticketId + '</b>',
+      'Я ще нагадаю тобі за добу і за годину до початку.'
+    ], { text: 'Додати в календар', url: calendarLink_() })
+  });
+}
+
+/**
+ * Запускається автоматично щогодини (див. інструкцію, крок 5).
+ * Надсилає нагадування за добу і за годину до ефіру тим, хто ще не отримав.
+ */
+function sendReminders() {
+  const start = new Date(SETTINGS.START).getTime();
+  const hoursLeft = (start - Date.now()) / 3600000;
+  let col, subject, lines;
+  if (hoursLeft <= 25 && hoursLeft > 2) {
+    col = 13; subject = 'Завтра майстер-клас!';
+    lines = ['Нагадую: майстер-клас уже завтра, <b>' + SETTINGS.DATE_TEXT + '</b>.',
+             'Запису не буде, тож заплануй цей час для себе і приходь з питаннями!'];
+  } else if (hoursLeft <= 1.5 && hoursLeft > -0.25) {
+    col = 14; subject = 'Починаємо вже скоро!';
+    lines = ['Майстер-клас стартує менше ніж за годину!',
+             'Приготуй блокнот і чай, і заходь за посиланням нижче.'];
+  } else {
+    return;
+  }
+  const sh = sheet_();
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const rows = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
+  rows.forEach((r, i) => {
+    if (!r[2] || r[col - 1]) return;
+    if (MailApp.getRemainingDailyQuota() < 1) return;
+    MailApp.sendEmail({
+      to: r[2], name: SETTINGS.SENDER_NAME, subject: subject,
+      htmlBody: letter_(r[1], lines, { text: 'Зайти на ефір', url: SETTINGS.ZOOM_LINK })
+    });
+    sh.getRange(i + 2, col).setValue(new Date());
+  });
+}
+
+/** Для перевірки: запусти вручну, і собі на пошту прийде тестовий лист. */
+function testEmail() {
+  sendConfirmation_('Алена', Session.getActiveUser().getEmail(), 'MK-TEST');
+}
