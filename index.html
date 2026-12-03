@@ -162,6 +162,7 @@ main,header,footer{position:relative;z-index:1}
 .f label{font-size:13.5px;color:var(--soft)}
 .f input,.f textarea{font:300 17px/1.5 var(--sans);color:var(--ink);background:transparent;border:none;border-bottom:1px solid #cfc4b9;padding:10px 0 12px;outline:none;border-radius:0;width:100%}
 .f textarea{min-height:112px;resize:vertical}
+.q-hint{font:300 14.5px/1.5 var(--sans);color:#7a6a5c;margin:2px 0 6px}
 .f input:focus,.f textarea:focus{border-bottom-color:var(--wine)}
 .f input::placeholder,.f textarea::placeholder{color:#b5aaa3}
 .f.bad input,.f.bad textarea{border-bottom-color:#b3263a}
@@ -849,10 +850,8 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
           <div class="f"><label for="f-phone">Телефон (Telegram / Viber)</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+380"></div>
           <div class="f"><label for="f-insta">Instagram</label><input id="f-insta" name="instagram" placeholder="@твій_нік"></div>
           <div class="f full"><label for="f-niche">Чим ти займаєшся?</label><input id="f-niche" name="niche" required placeholder="Наприклад: SMM-спеціаліст чи дизайнер"></div>
-          <div class="q-title">Три питання <em>про тебе</em></div>
-          <div class="f full"><label for="f-q1">Як ти зараз заробляєш?</label><textarea id="f-q1" name="q_situation" required placeholder="Наприклад: веду 6 клієнтів по $300, а свій профіль майже не веду"></textarea></div>
-          <div class="f full"><label for="f-q2">Якого результату хочеш?</label><textarea id="f-q2" name="q_result" required placeholder="Наприклад: запустити своє навчання і заробляти $2 000 на місяць"></textarea></div>
-          <div class="f full"><label for="f-q3">Що зараз заважає тобі цього досягти?</label><textarea id="f-q3" name="q_obstacle" required placeholder="Наприклад: не знаю, що саме продавати, і немає часу на свій блог"></textarea></div>
+          <div class="q-title">Одне питання <em>про тебе</em></div>
+          <div class="f full"><label for="f-q">Що ти хочеш отримати від майстер-класу?</label><p class="q-hint">Розкажи, як ти зараз заробляєш, до чого хочеш прийти і що тобі заважає. На які питання хочеш почути відповідь на ефірі?</p><textarea id="f-q" name="q_expect" required rows="6" placeholder="Наприклад: веду 6 клієнтів по $300 і не маю часу на свій блог. Хочу запустити своє навчання, але не розумію, що саме продавати і як блог може приносити заявки, коли в мене мало підписників"></textarea></div>
           <p class="consent">Натискаючи кнопку, ти погоджуєшся отримувати від мене листи й повідомлення про майстер-клас. Твої дані я нікому не передаю, а відписатися можна будь-коли.</p>
           <div class="send"><button class="pill fill" type="submit" id="submit">Надіслати анкету <span class="ar">→</span></button><span class="error" id="error">Щось пішло не так. Спробуй ще раз або напиши мені в Instagram!</span></div>
         </form>

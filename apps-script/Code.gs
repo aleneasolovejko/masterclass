@@ -24,7 +24,7 @@ const SETTINGS = {
 
 const HEADERS = [
   'Дата реєстрації', 'Ім\'я', 'Email', 'Телефон', 'Instagram', 'Чим займається',
-  'Як заробляє зараз', 'Якого результату хоче', 'Що заважає',
+  'Що хоче отримати від майстер-класу',
   'Квиток', 'Статус', 'Нотатки', 'Нагадування за добу', 'Нагадування за годину', 'Сторінка'
 ];
 
@@ -40,7 +40,7 @@ function sheet_() {
     const rule = SpreadsheetApp.newDataValidation()
       .requireValueInList(['Зареєструвався', 'Прийшов на ефір', 'Не прийшов', 'Купив інтенсив', 'Персональна пропозиція', 'Відмова'], true)
       .build();
-    sh.getRange(2, 11, 1000, 1).setDataValidation(rule);
+    sh.getRange(2, 9, 1000, 1).setDataValidation(rule);
   }
   return sh;
 }
@@ -54,7 +54,7 @@ function doPost(e) {
     const ticketId = 'MK-' + Utilities.getUuid().slice(0, 8).toUpperCase();
     sheet_().appendRow([
       new Date(), d.name, d.email, d.phone || '', d.instagram || '', d.niche || '',
-      d.q_situation || '', d.q_result || '', d.q_obstacle || '',
+      d.q_expect || '',
       ticketId, 'Зареєструвався', '', '', '', d.page || ''
     ]);
     sendConfirmation_(d.name, d.email, ticketId);
@@ -118,11 +118,11 @@ function sendReminders() {
   const hoursLeft = (start - Date.now()) / 3600000;
   let col, subject, lines;
   if (hoursLeft <= 25 && hoursLeft > 2) {
-    col = 13; subject = 'Завтра майстер-клас!';
+    col = 11; subject = 'Завтра майстер-клас!';
     lines = ['Нагадую: майстер-клас уже завтра, <b>' + SETTINGS.DATE_TEXT + '</b>.',
              'Запису не буде, тож заплануй цей час для себе і приходь з питаннями!'];
   } else if (hoursLeft <= 1.5 && hoursLeft > -0.25) {
-    col = 14; subject = 'Починаємо вже скоро!';
+    col = 12; subject = 'Починаємо вже скоро!';
     lines = ['Майстер-клас стартує менше ніж за годину!',
              'Приготуй блокнот і чай, і заходь за посиланням нижче.'];
   } else {
