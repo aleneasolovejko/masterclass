@@ -878,9 +878,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
           </div>
         </div>
         <div class="t-btns">
-          <a class="pill fill" id="b-apple" href="#" target="_blank" rel="noopener">Додати в Apple Wallet</a>
-          <a class="pill" id="b-google" href="#" target="_blank" rel="noopener">Додати в Google Гаманець</a>
-          <a class="pill" id="b-cal" href="#">Додати в календар</a>
+          <a class="pill fill" id="b-cal" href="#">Додати в календар</a>
           <a class="pill gold" id="b-insta" href="#" target="_blank" rel="noopener">Мій Instagram <span class="ar">→</span></a>
         </div>
       </div>
@@ -959,10 +957,6 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
     $('#t-date').textContent = start.toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(' р.','');
     const qrData = location.href.split('#')[0].split('?')[0] + '?ticket=' + encodeURIComponent(d.ticketId || 'demo');
     $('#t-qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&color=21161a&data=' + encodeURIComponent(qrData);
-    const a = $('#b-apple'), g = $('#b-google');
-    if (d.shareUrl) a.href = d.shareUrl; else a.style.display = 'none';
-    if (d.googleSaveUrl) g.href = d.googleSaveUrl; else g.style.display = 'none';
-    if (!isApple && d.googleSaveUrl){ g.classList.add('fill'); a.classList.remove('fill'); g.parentNode.prepend(g); }
     const cal = $('#b-cal');
     if (isApple){ cal.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); cal.setAttribute('download','majster-klas.ics'); }
     else { cal.href = gcal; cal.target = '_blank'; }
@@ -993,7 +987,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
     delete data.company; data.page = location.href;
     const btn = $('#submit'); btn.disabled = true; btn.firstChild.textContent = 'Надсилаю… ';
     try {
-      if (!C.SCRIPT_URL) { await new Promise(r => setTimeout(r, 600)); showThanks({name:data.name, ticketId:'demo', shareUrl:'#', googleSaveUrl:'#'}); return; }
+      if (!C.SCRIPT_URL) { await new Promise(r => setTimeout(r, 600)); showThanks({name:data.name, ticketId:'demo'}); return; }
       const res = await fetch(C.SCRIPT_URL, {method:'POST', body: JSON.stringify(data)});
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || 'fail');
