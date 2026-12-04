@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../img/ladybug.svg">
+<title>СТАРТ · анкета Alena Solovejko</title>
+<meta name="description" content="Анкета на 2 хвилини для тих, хто хоче запустити свій продукт і отримати перші продажі з блогу">
+<meta property="og:title" content="Готовий стартувати?">
+<meta property="og:description" content="Анкета на 2 хвилини і місце в першій хвилі на майстер-класі">
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+:root{--paper:#f7f0e4;--card:#fffaf2;--ink:#21161a;--soft:#6f6266;--line:#e3d6c3;--wine:#6b1e2a;--wine-d:#3d0f17;--gold:#b08d57;--gold-l:#e3cb98}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#22080d}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% -10%,#5a1824 0%,var(--wine-d) 55%,#22080d 100%) fixed;color:#f3e7d6;font:300 17px/1.65 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+canvas#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-size:16px;color:var(--gold-l);letter-spacing:.02em}
+.brand img{width:26px;height:26px}
+.card{width:100%;max-width:520px;margin-top:20px;background:var(--paper);color:var(--ink);border-radius:28px;padding:30px 24px 26px;box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold-l);border-radius:22px;pointer-events:none}
+.screen{display:none;position:relative;animation:in .45s ease both}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eye{display:block;text-align:center;font:400 12px "IBM Plex Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.22}
+h1{font-size:clamp(34px,9vw,46px);text-align:center}
+h1 em,h2 em{color:var(--wine);font-style:italic}
+h2{font-size:clamp(25px,6.6vw,31px)}
+p{margin:0 0 14px}
+b{font-weight:400;color:var(--wine)}
+.lead{text-align:center;color:var(--soft);margin:16px auto 0;max-width:400px}
+.seal{display:block;width:74px;height:74px;margin:0 auto 18px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-4deg)}}
+.facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.facts span{border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font-size:14px;background:var(--card)}
+.btn{display:block;width:100%;border:none;border-radius:999px;padding:17px 22px;margin-top:22px;font:400 17px "IBM Plex Sans";color:#fff;background:linear-gradient(135deg,var(--wine),var(--wine-d));cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 10px 24px rgba(107,30,42,.3);position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:active{transform:scale(.98)}
+.note{text-align:center;font-size:13px;color:var(--soft);margin:12px 0 0}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--wine));border-radius:4px;transition:width .45s ease}
+.cnt{font:400 13px "IBM Plex Sans";color:var(--gold);min-width:34px;text-align:right}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:15px 16px;font:300 17px/1.4 "IBM Plex Sans";color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);position:relative}
+.opt.sel{border-color:var(--wine);background:#fbf0ea}
+.opt.sel .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--wine)}
+.opt:active{transform:scale(.985)}
+.back{background:none;border:none;color:var(--soft);font:300 14px "IBM Plex Sans";margin-top:16px;cursor:pointer;padding:6px 0}
+.res-head{text-align:center}
+.res-icon{font-size:40px;display:block;margin-bottom:6px}
+.res-head h2{margin-top:4px}
+.res-body{margin-top:20px}
+.mk{margin-top:20px;border-radius:20px;padding:20px;background:linear-gradient(160deg,var(--wine),var(--wine-d));color:#f3e7d6}
+.mk .eye{color:var(--gold-l);text-align:left;margin-bottom:8px}
+.mk h3{font:400 23px/1.3 "Playfair Display",serif;margin:0 0 10px;color:#fff}
+.mk p{margin:0 0 8px;font-size:16px}
+.mk .when{display:inline-block;margin-top:6px;border:1px solid var(--gold-l);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--gold-l)}
+.btn.gold{background:linear-gradient(135deg,#c9a66b,#9a7442);color:#2a1408;box-shadow:0 10px 24px rgba(176,141,87,.35)}
+.again{display:block;margin:16px auto 0;background:none;border:none;color:var(--soft);font:300 14px "IBM Plex Sans";cursor:pointer;text-decoration:underline}
+.foot{margin-top:22px;font-size:13px;color:rgba(243,231,214,.6);text-align:center}
+.foot a{color:var(--gold-l)}
+@media (min-width:600px){.card{padding:40px 38px 34px}}
+
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px}
+.steps li span{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font:400 15px "Playfair Display",serif;color:var(--wine)}
+form{margin-top:6px}
+.f{margin-top:18px}
+.f label,.f .lbl{display:block;font:400 15px "IBM Plex Sans";color:var(--ink);margin-bottom:8px}
+.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;font:300 17px "IBM Plex Sans";color:var(--ink);outline:none;-webkit-appearance:none}
+.f input:focus,.f textarea:focus{border-color:var(--gold)}
+.f textarea{min-height:130px;resize:vertical;line-height:1.5}
+.hint{font-size:14px;color:var(--soft);margin:-2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--gold);background:var(--card);border-radius:999px;padding:9px 15px;font:300 15px "IBM Plex Sans";color:var(--ink);cursor:pointer}
+.chips button.sel{background:var(--wine);border-color:var(--wine);color:#fff}
+.err{color:var(--wine);font-size:14px;margin-top:12px;display:none;text-align:center}
+.ok-ic{display:block;text-align:center;font-size:44px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<canvas id="sparks"></canvas>
+<div class="app">
+  <div class="brand"><img src="../img/ladybug.svg" alt="">Alena Solovejko</div>
+
+  <div class="card">
+    <section class="screen on" id="s-start">
+      <img class="seal" src="../img/ladybug.svg" alt="">
+      <span class="eye">Перша хвиля</span>
+      <h1>Готовий <em>стартувати?</em></h1>
+      <p class="lead">Якщо ти вже хочеш свій продукт і перші продажі з блогу, а не ще один курс у записі, заповни коротку анкету. Я подивлюсь твою ситуацію ще до майстер‑класу!</p>
+      <ul class="steps">
+        <li><span>1</span><div>Заповнюєш анкету, це 2 хвилини</div></li>
+        <li><span>2</span><div>Реєструєшся на безкоштовний майстер‑клас <b id="when1"></b></div></li>
+        <li><span>3</span><div>Першою отримуєш спеціальну пропозицію на інтенсив, де ми за 7 днів запускаємо твій продукт</div></li>
+      </ul>
+      <button class="btn" id="go">Заповнити анкету</button>
+      <p class="note">Місць в одній групі інтенсиву лише 15</p>
+    </section>
+
+    <section class="screen" id="s-form">
+      <span class="eye">Анкета</span>
+      <h2>Розкажи <em>про себе</em></h2>
+      <form id="form" novalidate>
+        <div class="f"><label for="f-name">Як тебе звати?</label><input id="f-name" name="name" autocomplete="given-name" required></div>
+        <div class="f"><label for="f-contact">Instagram або Telegram</label><input id="f-contact" name="contact" placeholder="@нік" required></div>
+        <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="f"><span class="lbl">Чим ти займаєшся?</span><div class="chips" data-name="niche"><button type="button">SMM</button><button type="button">Контент і рілс</button><button type="button">Дизайн</button><button type="button">Таргет</button><button type="button">Свої послуги</button><button type="button">Інше</button></div></div>
+        <div class="f"><span class="lbl">Скільки зараз заробляєш на місяць?</span><div class="chips" data-name="income"><button type="button">До $500</button><button type="button">$500–1 000</button><button type="button">$1 000–3 000</button><button type="button">Від $3 000</button></div></div>
+        <div class="f"><label for="f-q">Чого ти хочеш і що тобі заважає?</label><p class="hint">Розкажи, як ти зараз заробляєш, до чого хочеш прийти і що тебе стримує.</p><textarea id="f-q" name="q_expect" required placeholder="Наприклад: веду 5 клієнтів по $300 і не маю часу на свій блог. Хочу запустити своє навчання, але не розумію, що саме продавати і як знайти перших учнів"></textarea></div>
+        <button class="btn" type="submit" id="send">Надіслати анкету</button>
+        <p class="err" id="err">Заповни, будь ласка, всі поля</p>
+        <p class="note">Твої відповіді бачу тільки я</p>
+      </form>
+    </section>
+
+    <section class="screen" id="s-ok">
+      <span class="ok-ic">🎉</span>
+      <h2 style="text-align:center">Ти в <em>першій хвилі!</em></h2>
+      <div class="res-body"><p id="ok-text"></p><p>Залишився один крок: зареєструйся на майстер‑клас. Саме після ефіру відкриється спеціальна пропозиція на інтенсив, і ти отримаєш її першою.</p></div>
+      <div class="mk">
+        <span class="eye">Безкоштовний майстер‑клас</span>
+        <h3>Перші продажі з блогу за 7 днів</h3>
+        <p>Покажу, як з того, що ти вже вмієш, зібрати свій продукт і продати його через блог без продюсера і мільйона підписників!</p>
+        <span class="when" id="when2"></span>
+      </div>
+      <a class="btn gold" href="../#register">Записатися на майстер‑клас</a>
+      <p class="note">Ефір наживо, запису не буде</p>
+    </section>
+  </div>
+
+  <p class="foot">© Alena Solovejko · <a href="https://instagram.com/aleneasolovejko">@aleneasolovejko</a></p>
+</div>
+
+<script>
+const CONFIG = {
+  SCRIPT_URL: "",   // те саме посилання /exec, що й на сайті майстер-класу
+  MASTERCLASSES: [
+    "2026-12-19T19:00:00+02:00",
+    "2026-12-28T19:00:00+02:00",
+    "2027-01-23T19:00:00+02:00",
+    "2027-02-06T19:00:00+02:00"
+  ]
+};
+const $ = id => document.getElementById(id);
+const nb = t => t.replace(/(?<=^|[\s>(«\u00a0])([А-ЯҐЄІЇа-яґєії$]{1,2}|[0-9]{1,2}|ще|не|за|на|до|по|від|без) /g, '$1\u00a0');
+document.querySelectorAll('.lead,.note,.steps div,.res-body p,.mk p,.hint').forEach(e=>e.innerHTML=nb(e.innerHTML));
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo({top:0,behavior:'smooth'}); }
+function nextMK(){
+  const d = CONFIG.MASTERCLASSES.map(x=>new Date(x)).find(x=>x.getTime()+2*3600e3 > Date.now());
+  if (!d) return "";
+  const m = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  const k = new Date(d.toLocaleString('en-US',{timeZone:'Europe/Kyiv'}));
+  return k.getDate()+' '+m[k.getMonth()]+' о '+String(k.getHours()).padStart(2,'0')+':'+String(k.getMinutes()).padStart(2,'0');
+}
+const w = nextMK();
+$('when1').textContent = w.replace(/ /g,'\u00a0');
+$('when2').textContent = w ? w+' за Києвом' : '';
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  c.querySelectorAll('button').forEach(b=>b.classList.remove('sel')); e.target.classList.add('sel');
+}));
+$('go').onclick = ()=> show('s-form');
+$('form').onsubmit = async e=>{
+  e.preventDefault();
+  const f = e.target, chip = n => (document.querySelector(`.chips[data-name="${n}"] .sel`)||{}).textContent||'';
+  const data = {type:'start', name:f.name.value.trim(), contact:f.contact.value.trim(), email:f.email.value.trim(),
+                niche:chip('niche'), income:chip('income'), q_expect:f.q_expect.value.trim()};
+  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+  if(!data.name||!data.contact||!okEmail||!data.q_expect||!data.niche||!data.income){ $('err').style.display='block'; return; }
+  $('err').style.display='none'; $('send').disabled=true; $('send').textContent='Надсилаю…';
+  try{ if(CONFIG.SCRIPT_URL) await fetch(CONFIG.SCRIPT_URL,{method:'POST',body:JSON.stringify(data)}); }catch(_){}
+  $('ok-text').textContent = nb(data.name+', дякую! Я прочитаю твою анкету особисто і на майстер-класі вже знатиму, з чим ти прийшов.');
+  show('s-ok'); burst();
+};
+/* золоті іскри */
+const cv=$('sparks'), cx=cv.getContext('2d'); let W,H,P=[];
+function size(){ W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio; }
+size(); addEventListener('resize',size);
+for(let k=0;k<38;k++) P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,s:Math.random()*.0006+.0002,a:Math.random()*Math.PI*2});
+let extra=[];
+function burst(){ for(let k=0;k<60;k++){ const a=Math.random()*Math.PI*2, v=Math.random()*4+1.5; extra.push({x:W/2,y:H*.32,vx:Math.cos(a)*v*devicePixelRatio,vy:Math.sin(a)*v*devicePixelRatio-2,l:1}); } }
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  P.forEach(p=>{ p.y-=p.s; if(p.y<-.02) p.y=1.02; p.a+=.03; const o=.35+.35*Math.sin(p.a);
+    cx.fillStyle=`rgba(227,203,152,${o})`; cx.beginPath(); cx.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,7); cx.fill(); });
+  extra=extra.filter(e=>e.l>0); extra.forEach(e=>{ e.x+=e.vx; e.y+=e.vy; e.vy+=.08*devicePixelRatio; e.l-=.014;
+    cx.fillStyle=`rgba(227,203,152,${e.l})`; cx.beginPath(); cx.arc(e.x,e.y,2*devicePixelRatio,0,7); cx.fill(); });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

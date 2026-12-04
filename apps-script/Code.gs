@@ -50,6 +50,17 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents || '{}');
+    if (d.type === 'start') {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let t = ss.getSheetByName('СТАРТ анкети');
+      if (!t) {
+        t = ss.insertSheet('СТАРТ анкети');
+        t.appendRow(['Дата', "Ім'я", 'Instagram / Telegram', 'Email', 'Чим займається', 'Скільки заробляє', 'Чого хоче і що заважає', 'Статус', 'Нотатки']);
+        t.setFrozenRows(1);
+      }
+      t.appendRow([new Date(), d.name || '', d.contact || '', d.email || '', d.niche || '', d.income || '', d.q_expect || '', 'Нова анкета', '']);
+      return json_({ ok: true });
+    }
     if (d.type === 'test') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let t = ss.getSheetByName('Тест СТЕЛЯ');

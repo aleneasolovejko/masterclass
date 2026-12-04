@@ -159,7 +159,7 @@ const R = {
 };
 
 const $ = id => document.getElementById(id);
-const nb = t => t.replace(/(^|[\s>(«])([А-ЯҐЄІЇа-яґєії$]{1,2}|ще|не|за|на|до|по|від|без) /g, '$1$2\u00a0');
+const nb = t => t.replace(/(?<=^|[\s>(«\u00a0])([А-ЯҐЄІЇа-яґєії$]{1,2}|[0-9]{1,2}|ще|не|за|на|до|по|від|без) /g, '$1\u00a0');
 document.querySelectorAll('.lead,.note').forEach(e=>e.innerHTML=nb(e.innerHTML));
 let i = 0, A = [];
 
