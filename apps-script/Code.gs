@@ -50,6 +50,18 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const d = JSON.parse(e.postData.contents || '{}');
+    if (d.type === 'test') {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let t = ss.getSheetByName('Тест СТЕЛЯ');
+      if (!t) {
+        t = ss.insertSheet('Тест СТЕЛЯ');
+        t.appendRow(['Дата', 'Як заробляє', 'Годин на клієнтів', 'Питають, чи навчає', 'Скільки хоче', 'Що заважає', 'Результат', 'Перейшов на майстер-клас']);
+        t.setFrozenRows(1);
+      }
+      if (d.click) { t.appendRow([new Date(), '', '', '', '', '', d.result || '', 'так']); return json_({ ok: true }); }
+      t.appendRow([new Date(), d.q1 || '', d.q2 || '', d.q3 || '', d.q4 || '', d.q5 || '', d.result || '', '']);
+      return json_({ ok: true });
+    }
     if (!d.email || !d.name) return json_({ ok: false, error: 'no data' });
     const ticketId = 'MK-' + Utilities.getUuid().slice(0, 8).toUpperCase();
     sheet_().appendRow([
