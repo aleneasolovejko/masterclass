@@ -14,7 +14,7 @@ const CONFIG = {
   DATE_LABEL: "19 грудня, субота",
   TIME_LABEL: "19:00 за Києвом",
   TITLE: "Як блог приносить продажі, навіть коли в тебе нуль підписників",
-  VIDEO: "",                               // ID відео з YouTube або "video.mp4"
+  VIDEO: "video/privit.mp4",               // ID відео з YouTube або "video.mp4"
   VIDEO_VERTICAL: true,                    // true, якщо знімаєш вертикально
   INSTAGRAM: "https://instagram.com/aleneasolovejko",
   // До цього часу діє подарунок (гайд по сценаріях)
@@ -947,7 +947,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
     const box = $('#video'); if (C.VIDEO_VERTICAL) box.classList.add('vertical');
     const v = C.VIDEO.trim(); if (!v) return;
     box.innerHTML = /\.(mp4|mov|webm)$/i.test(v)
-      ? `<video src="${v}" controls playsinline preload="metadata"></video>`
+      ? `<video src="${v}" poster="video/privit.jpg" controls playsinline preload="metadata"></video>`
       : `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v)}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   }
 
