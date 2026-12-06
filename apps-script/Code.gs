@@ -73,6 +73,9 @@ function doPost(e) {
       t.appendRow([new Date(), d.q1 || '', d.q2 || '', d.q3 || '', d.q4 || '', d.q5 || '', d.result || '', '']);
       return json_({ ok: true });
     }
+    if (d.type === 'platform' || d.type === 'platform_visit') {
+      return json_(platform_(d));
+    }
     if (!d.email || !d.name) return json_({ ok: false, error: 'no data' });
     const ticketId = 'MK-' + Utilities.getUuid().slice(0, 8).toUpperCase();
     sheet_().appendRow([
@@ -87,6 +90,38 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* Платформа Marketing OS: хто зареєструвався і хто користується */
+function platform_(d) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let t = ss.getSheetByName('Платформа');
+  if (!t) {
+    t = ss.insertSheet('Платформа');
+    t.appendRow(['Дата реєстрації', "Ім'я", 'Email', 'Instagram', 'Звідки', 'Останній вхід', 'Кількість входів', 'Останній розділ', 'Статус', 'Нотатки']);
+    t.setFrozenRows(1);
+    t.getRange(1, 1, 1, 10).setFontWeight('bold');
+  }
+  const email = String(d.email || '').trim().toLowerCase();
+  if (!email) return { ok: false, error: 'no email' };
+  const last = t.getLastRow();
+  let row = 0;
+  if (last > 1) {
+    const emails = t.getRange(2, 3, last - 1, 1).getValues();
+    for (let i = 0; i < emails.length; i++) {
+      if (String(emails[i][0]).trim().toLowerCase() === email) { row = i + 2; break; }
+    }
+  }
+  const now = new Date();
+  if (!row) {
+    t.appendRow([now, d.name || '', email, d.instagram || '', d.source || '', now, 1, d.module || '', 'Новий', '']);
+    return { ok: true, isNew: true };
+  }
+  if (d.type === 'platform_visit') {
+    const n = Number(t.getRange(row, 7).getValue()) || 0;
+    t.getRange(row, 6, 1, 3).setValues([[now, n + 1, d.module || t.getRange(row, 8).getValue()]]);
+  }
+  return { ok: true };
 }
 
 function json_(obj) {

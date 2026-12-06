@@ -135,3 +135,31 @@ function sc(){var n=cks.filter(function(c){return c.checked}).length;$('#score')
 cks.forEach(function(c){c.checked=!!S[c.id];c.onchange=function(){S[c.id]=c.checked;save();sc()}});
 sc();
 })();
+
+/* ---------- банк ідей і подарунок ---------- */
+(function(){
+var $=function(s){return document.querySelector(s)};
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycby4l4lFb8Kx6nAaI1gtL_7wlZMt9aUH4E2l4_PI6FtZC1uxc6t5I9H2OXniGjUb-VCA/exec';
+var OS='https://aleneasolovejko.github.io/marketing-os/';
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},2200)}
+var cb=$('#copyBank');
+if(cb)cb.onclick=function(){
+  var tsv=['Ширша тема','Підтема + хук','Твоя думка','Міст: біль','Інсайт у 3 слова','Заклик','Формат і подача'].join('\t');
+  var done=function(){toast('Шаблон скопійовано ✦')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tsv).then(done,function(){toast('Не вдалось скопіювати')});
+};
+var f=$('#pf');if(!f)return;
+var saved=null;try{saved=JSON.parse(localStorage.getItem('mos_user')||'null')}catch(e){}
+if(saved){f.elements.name.value=saved.name||'';f.elements.email.value=saved.email||'';f.elements.instagram.value=saved.instagram||''}
+$('#pfBtn').onclick=function(){
+  var d={type:'platform',source:'Гайд Pro',name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),instagram:f.elements.instagram.value.trim()};
+  var err=$('#pfErr');
+  if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email)||!d.instagram){err.textContent='Заповни, будь ласка, ім\'я, email та Instagram';err.style.display='block';return}
+  err.style.display='none';
+  try{localStorage.setItem('mos_user',JSON.stringify({name:d.name,email:d.email,instagram:d.instagram}))}catch(e){}
+  var go=function(){location.href=OS+'?src=pro#app'};
+  $('#pfBtn').textContent='Відкриваю…';
+  try{fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(e){}
+  setTimeout(go,700);
+};
+})();
