@@ -100,7 +100,7 @@ function calendarLink_() {
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent(SETTINGS.TITLE)
     + '&dates=' + z(start) + '/' + z(end)
-    + '&details=' + encodeURIComponent('Посилання на ефір: ' + SETTINGS.ZOOM_LINK);
+    + '&details=' + encodeURIComponent(hasZoom_() ? 'Посилання на ефір: ' + SETTINGS.ZOOM_LINK : 'Посилання на ефір прийде на пошту');
 }
 
 function letter_(name, lines, button) {
@@ -116,7 +116,12 @@ function letter_(name, lines, button) {
     + '</div></div>';
 }
 
+function hasZoom_() { return /^https?:\/\//.test(SETTINGS.ZOOM_LINK); }
+
 function sendConfirmation_(name, email, ticketId) {
+  const zoomLine = hasZoom_()
+    ? 'Посилання на ефір: <a href="' + SETTINGS.ZOOM_LINK + '">' + SETTINGS.ZOOM_LINK + '</a>'
+    : 'Посилання на ефір я надішлю тобі ближче до дати, тож стеж за поштою!';
   MailApp.sendEmail({
     to: email,
     name: SETTINGS.SENDER_NAME,
@@ -124,7 +129,7 @@ function sendConfirmation_(name, email, ticketId) {
     htmlBody: letter_(name, [
       'Ти в списку! Майстер-клас пройде <b>' + SETTINGS.DATE_TEXT + '</b>.',
       'Запису не буде, тож додай ефір у календар, щоб не пропустити.',
-      'Посилання на ефір: <a href="' + SETTINGS.ZOOM_LINK + '">' + SETTINGS.ZOOM_LINK + '</a>',
+      zoomLine,
       'Номер твого квитка: <b>' + ticketId + '</b>',
       'Я ще нагадаю тобі за добу і за годину до початку.',
       'А поки тримай мій подарунок, гайд «Сценарій на мільйон»: <a href="' + SETTINGS.GUIDE_LINK + '">' + SETTINGS.GUIDE_LINK + '</a>'
@@ -137,6 +142,7 @@ function sendConfirmation_(name, email, ticketId) {
  * Надсилає нагадування за добу і за годину до ефіру тим, хто ще не отримав.
  */
 function sendReminders() {
+  if (!hasZoom_()) return;   // поки немає посилання на Zoom, нагадування не йдуть
   const start = new Date(SETTINGS.START).getTime();
   const hoursLeft = (start - Date.now()) / 3600000;
   let col, subject, lines;
