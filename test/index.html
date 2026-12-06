@@ -89,6 +89,7 @@ b{font-weight:400;color:var(--wine)}
 .steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line);font-size:15px}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 14px "IBM Plex Sans";color:var(--wine)}
+.gift{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding-top:16px;border-top:1px solid rgba(227,203,152,.35)}.gift span{font-size:24px;line-height:1.2}.gift p{margin:0;font-size:15px}.gift b{color:var(--gold-l)}
 </style>
 </head>
 <body>
@@ -132,8 +133,9 @@ b{font-weight:400;color:var(--wine)}
         <h3>Перші продажі з блогу за 7 днів</h3>
         <p id="mk-text"></p>
         <span class="when" id="mk-when"></span>
+        <div class="gift"><span>🎁</span><p>Зареєструйся, і&nbsp;одразу отримаєш у&nbsp;подарунок мій гайд <b>«Сценарій на&nbsp;мільйон»</b>:<br>7&nbsp;кроків від ідеї до&nbsp;відео, після якого люди пишуть тобі в&nbsp;директ</p></div>
       </div>
-      <a class="btn gold" id="cta" href="../#register">Забрати місце</a>
+      <a class="btn gold" id="cta" href="../#register">Забрати місце і гайд</a>
       <p class="note">Ефір наживо, запису не буде</p>
       <button class="again" id="again">Пройти тест ще раз</button>
     </section>
