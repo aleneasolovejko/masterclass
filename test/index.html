@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="../img/ladybug.svg">
 <title>Де твоя стеля доходу? · тест Alena Solovejko</title>
-<meta name="description" content="Тест на 1 хвилину: 5 питань, і ти дізнаєшся, що саме не дає тобі заробляти більше в SMM і digital">
+<meta name="description" content="Тест на 2 хвилини: 6 питань, і ти дізнаєшся, що саме не дає тобі заробляти більше в SMM і digital">
 <meta property="og:title" content="Де твоя стеля доходу?">
-<meta property="og:description" content="5 питань, 1 хвилина, і ти побачиш, що тримає твій дохід">
+<meta property="og:description" content="6 питань, 2 хвилини, і ти побачиш, що тримає твій дохід">
 <style>
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
@@ -73,6 +73,22 @@ b{font-weight:400;color:var(--wine)}
 .foot{margin-top:22px;font-size:13px;color:rgba(243,231,214,.6);text-align:center}
 .foot a{color:var(--gold-l)}
 @media (min-width:600px){.card{padding:40px 38px 34px}}
+
+.calc{margin:22px 0 6px;padding:20px 18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.calc .eye{margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--paper);border-radius:14px;padding:14px 12px;text-align:center}
+.tile b{display:block;font-family:"Playfair Display",serif;font-size:28px;line-height:1.1;color:var(--wine)}
+.tile span{display:block;font-size:13px;line-height:1.35;color:var(--soft);margin-top:6px}
+.calc p{font-size:15px;margin:14px 0 0}
+.calc small{display:block;font-size:12px;color:var(--soft);margin-top:10px;text-align:center}
+.tip{margin:16px 0 0;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(227,203,152,.18);border-radius:0 14px 14px 0;font-size:15px}
+.tip .eye{text-align:left;margin-bottom:6px}
+.steps{margin:22px 0 4px}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line);font-size:15px}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 14px "IBM Plex Sans";color:var(--wine)}
 </style>
 </head>
 <body>
@@ -84,10 +100,10 @@ b{font-weight:400;color:var(--wine)}
     <!-- Старт -->
     <section class="screen on" id="s-start">
       <img class="seal" src="../img/ladybug.svg" alt="">
-      <span class="eye">Тест на 1 хвилину</span>
+      <span class="eye">Тест на 2 хвилини</span>
       <h1>Де твоя <em>стеля доходу?</em></h1>
-      <p class="lead">Дай чесну відповідь на 5 коротких питань, і ти побачиш, що саме не дає тобі заробляти більше 🙌🏻</p>
-      <div class="facts"><span>5 питань</span><span>1 хвилина</span><span>безкоштовно</span></div>
+      <p class="lead">Відповідай на 6 коротких питань, і ти побачиш, що саме не дає тобі заробляти більше, скільки насправді коштує твоя година і що зробити вже цього тижня 🙌🏻</p>
+      <div class="facts"><span>6 питань</span><span>2 хвилини</span><span>безкоштовно</span></div>
       <button class="btn" id="go">Поїхали</button>
       <p class="note">Твої відповіді бачу тільки я</p>
     </section>
@@ -108,6 +124,9 @@ b{font-weight:400;color:var(--wine)}
         <h2 id="rt"></h2>
       </div>
       <div class="res-body" id="rb"></div>
+      <div class="calc" id="calc"></div>
+      <div class="tip" id="tip"></div>
+      <div class="steps"><span class="eye">Що зробити вже цього тижня</span><ol id="steps"></ol></div>
       <div class="mk">
         <span class="eye">Безкоштовний майстер-клас</span>
         <h3>Перші продажі з блогу за 7 днів</h3>
@@ -137,6 +156,7 @@ const CONFIG = {
 
 const Q = [
   {t:"Як ти зараз <em>заробляєш?</em>", o:["Тільки на клієнтах","Клієнти + навчаю","Є свій продукт"]},
+  {t:"Скільки ти заробляєш <em>зараз на місяць?</em>", o:["До $500","$500–1 000","$1 000–2 000","Більше $2 000"]},
   {t:"Скільки годин на тиждень іде <em>на клієнтів?</em>", o:["До 20 годин","20–40 годин","Більше 40"]},
   {t:"Тебе питають <em>«а ти навчаєш?»</em>", o:["Так, часто","Іноді","Ніколи"]},
   {t:"Скільки хочеш заробляти <em>на місяць?</em>", o:["До $1 000","$1 000–3 000","Від $3 000"]},
@@ -147,17 +167,41 @@ const R = {
   hands:{name:"Руки", icon:"✋🏻", title:"Твої <em>руки</em>",
     body:`<p>Ти заробляєш рівно стільки, скільки встигаєш зробити своїми руками. Ще один клієнт означає ще кілька годин, ще одну зйомку і ще одне голосове о пів на першу ночі. Тому дохід росте разом з утомою, а потім просто впирається в 24 години на добу!</p>
           <p>І ні, дев'ятий клієнт, помічник за $150 чи ще один курс цю стелю не піднімуть. Її піднімає одна річ: коли ти продаєш не години, а <b>свої знання</b>.</p>`,
-    mk:"Я покажу, як упакувати те, що ти вже вмієш, у свій продукт і отримати перші продажі з блогу без мільйона підписників!"},
+    mk:"Я покажу, як упакувати те, що ти вже вмієш, у свій продукт і отримати перші продажі з блогу без мільйона підписників!",
+    steps:["Випиши 10 питань, які тобі найчастіше ставлять клієнти, колеги чи підписники. Саме в них захований твій перший продукт","Зніми одне відео не з порадою, а з ситуативкою: конкретна сцена, в якій твоя людина впізнає себе","Запропонуй одну послугу за фіксовану ціну за результат, а не за години: розбір, аудит чи консультацію"]},
   teacher:{name:"Безкоштовний вчитель", icon:"🎓", title:"Ти вже навчаєш, <em>тільки безкоштовно</em>",
     body:`<p>Тебе питають «а ти навчаєш?», ти розписуєш новачкам у чатах відповіді на три абзаци зі скрінами, і люди дякують. Тобто попит на твої знання вже є, а <b>продукту під нього досі немає</b>!</p>
           <p>Найчастіше заважає думка «спочатку все запишу, а потім продам». І от уже є 14 модулів у нотатках і жодного проданого місця.</p>`,
-    mk:"Я покажу, як запустити перший продукт без продюсера, платформи і курсу на 14 модулів і продати перші місця вже з тим блогом, що в тебе є!"},
+    mk:"Я покажу, як запустити перший продукт без продюсера, платформи і курсу на 14 модулів і продати перші місця вже з тим блогом, що в тебе є!",
+    steps:["Збери в нотатки всі питання, які тобі ставили за останній місяць","Обери те, що питають найчастіше, і зроби з нього міні-продукт на один вечір: груповий розбір, міні-інтенсив чи консультацію","Розкажи про нього в сторіс з кодовим словом і продай перші 3 місця ще до того, як усе запишеш"]},
   system:{name:"Продукт є, системи немає", icon:"🔑", title:"Продукт є, <em>а системи продажу немає</em>",
     body:`<p>Продукт у тебе вже є, і це більше, ніж у більшості! Але продажі, найімовірніше, приходять хвилями: то запуск, то тиша. Бо блог показує, що ти вмієш, але не веде людину від першого перегляду до покупки.</p>
           <p>Це вирішує система: що показувати першим, де людина має впізнати себе, а де купити. Я називаю це <b>воронкою в одному відео</b>.</p>`,
-    mk:"Я покажу, як побудувати таку систему, щоб продукт продавався з блогу регулярно, а не тільки в день запуску!"}
+    mk:"Я покажу, як побудувати таку систему, щоб продукт продавався з блогу регулярно, а не тільки в день запуску!",
+    steps:["Подивись свої останні 10 відео: скільки з них показують біль твоєї людини, а скільки просто дають поради?","Розклади контент на наступні 2 тижні так: 30% на охоплення, 50% на прогрів і 20% на продаж","У кожне продаюче відео додай одне кодове слово, щоб людина могла написати тобі одразу, поки їй цікаво"]}
 };
 
+const TIPS = {
+  "Немає часу":"Часу не з'явиться, поки ти продаєш години. Почни з формату, де одна година твоєї роботи продається кільком людям одразу: груповий розбір замість п'яти індивідуальних.",
+  "Страшно підняти ціну":"Ціну піднімають не сміливістю, а цінністю, яку людина відчула ще до оплати. Перед тим як назвати ціну, постав 3 питання: яка в неї ситуація, якого результату вона хоче і що їй заважає. Тоді ціна звучить як рішення, а не як цифра.",
+  "Не знаю, що продати":"Відповідь уже лежить у твоєму директі: те, про що тебе питають найчастіше, і продається найлегше. Тиждень записуй кожне питання, і продукт складеться сам."
+};
+const NOW = {"До $500":400,"$500–1 000":750,"$1 000–2 000":1500,"Більше $2 000":2500};
+const HRS = {"До 20 годин":15,"20–40 годин":30,"Більше 40":48};
+const WANT = {"До $1 000":1000,"$1 000–3 000":2500,"Від $3 000":3500};
+const money = n => '$'+Math.round(n).toLocaleString('uk-UA').replace(/\s/g,'\u00a0');
+function calc(){
+  const now=NOW[A[1]], h=HRS[A[2]]; let want=WANT[A[4]];
+  if(!now||!h||!want) return '';
+  if(want<=now) want=now*2;
+  const rate=now/(h*4.3), need=Math.round(want/rate/4.3);
+  const over = need>60 ? `<p>${nb('Це більше, ніж є робочих годин у тижні. Тобто на клієнтах ти до своєї цілі фізично не дійдеш, хоч як старайся. Тут допоможе тільки інша модель заробітку!')}</p>`
+                       : `<p>${nb('Це на '+Math.max(need-h,1)+' год більше, ніж зараз, щотижня і без вихідних. А якщо продати одну годину своїх знань одразу кільком людям, ціль стає реальною без нових годин.')}</p>`;
+  return `<span class="eye">Твоя стеля в цифрах</span>
+    <div class="tiles"><div class="tile"><b>≈${money(rate)}</b><span>коштує година твоєї роботи зараз</span></div>
+    <div class="tile"><b>${need} год</b><span>на тиждень треба, щоб заробляти ${money(want)}</span></div></div>
+    ${over}<small>Приблизний розрахунок за твоїми відповідями</small>`;
+}
 const $ = id => document.getElementById(id);
 const nb = t => t.replace(/(?<=^|[\s>(«\u00a0])([А-ЯҐЄІЇа-яґєії$]{1,2}|[0-9]{1,2}|ще|не|за|на|до|по|від|без) /g, '$1\u00a0');
 document.querySelectorAll('.lead,.note').forEach(e=>e.innerHTML=nb(e.innerHTML));
@@ -195,16 +239,19 @@ function nextMK(){
 function finish(){
   let key = 'hands';
   if (A[0]==="Є свій продукт") key='system';
-  else if (A[0]==="Клієнти + навчаю" || A[2]==="Так, часто") key='teacher';
+  else if (A[0]==="Клієнти + навчаю" || A[3]==="Так, часто") key='teacher';
   const r = R[key];
   $('ri').textContent = r.icon;
   $('rt').innerHTML = r.title;
   $('rb').innerHTML = nb(r.body);
+  const c = calc(); $('calc').innerHTML = c; $('calc').style.display = c ? '' : 'none';
+  const t = TIPS[A[5]]; $('tip').innerHTML = t ? '<span class="eye">Про «'+A[5].toLowerCase()+'»</span>'+nb(t) : ''; $('tip').style.display = t ? '' : 'none';
+  $('steps').innerHTML = r.steps.map(x=>'<li>'+nb(x)+'</li>').join('');
   $('mk-text').textContent = nb(r.mk);
   $('mk-when').textContent = nextMK();
   $('cta').onclick = ()=> send({type:'test', click:true, result:r.name});
   try{ localStorage.setItem('stelya_result', key); }catch(_){}
-  send({type:'test', q1:A[0], q2:A[1], q3:A[2], q4:A[3], q5:A[4], result:r.name});
+  send({type:'test', q1:A[0]+' · зараз '+A[1], q2:A[2], q3:A[3], q4:A[4], q5:A[5], result:r.name});
   show('s-res');
   burst();
 }
