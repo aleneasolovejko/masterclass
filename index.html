@@ -443,6 +443,15 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 .rows .row:nth-child(2){transition-delay:.08s}.rows .row:nth-child(3){transition-delay:.16s}.rows .row:nth-child(4){transition-delay:.24s}.rows .row:nth-child(5){transition-delay:.32s}
 @media (prefers-reduced-motion:reduce){.fx,h2.rv{opacity:1;transform:none;clip-path:none;transition:none}.sec>.wrap::before,.rs>.wrap::before{transform:none}}
 .rs-proof{margin:26px auto 22px;max-width:320px;text-align:center}.rs-proof video{display:block;width:100%;border-radius:18px;border:1px solid var(--rs-gold);background:#111}.rs-proof figcaption{font-size:14px;line-height:1.5;color:var(--rs-soft);margin-top:10px}
+
+@font-face{font-family:'Sign';src:url(fonts/signature.woff2) format('woff2');font-display:swap}
+.sig{position:absolute;font-family:'Sign',cursive;font-weight:400;line-height:1;white-space:nowrap;pointer-events:none;z-index:3;color:#5B1521;transform-origin:left center;font-size:clamp(84px,13vw,190px)}
+.dark .sig{color:#E3CB98}
+.sig-prog{right:3%;top:30px;transform-origin:right center;transform:rotate(-6deg) scaleX(1.3);font-size:clamp(70px,10vw,150px)}
+.sig-who{right:4%;top:20px;transform-origin:right center;transform:rotate(-5deg) scaleX(1.3);font-size:clamp(64px,9vw,130px)}
+.sig-about{position:static;display:block;margin:-6px 0 -18px;transform:rotate(-5deg) scaleX(1.3);transform-origin:center;font-size:clamp(62px,8vw,110px)}
+.sig-cta{position:static;display:block;margin:0 auto 34px;transform:rotate(-5deg) scaleX(1.3);transform-origin:center;font-size:clamp(70px,10vw,140px)}
+@media(max-width:700px){.sig-prog{top:18px;right:2%}.sig-who{top:6px;right:2%}}
 </style>
 </head>
 <body>
@@ -497,6 +506,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 <section class="glow-band"><div class="wrap"><h2 class="wide">Блог за 7 днів</h2><span class="wide-sub">від годин на клієнтів до свого продукту</span><div class="glow-flow"><div class="g">Години<br>на клієнтів</div><span class="ln"></span><div class="g on">Свій<br>продукт</div><span class="ln"></span><div class="g">Перші<br>продажі</div></div><p class="glow-quote">7 днів: визначаєш, що і кому продавати, отримуєш план відео і знімаєш перші рілс, які приводять заявки на твій продукт!</p></div></section>
   <section class="sec" id="program">
     <div class="wrap">
+      <span class="sig sig-prog" aria-hidden="true">first sales</span>
       <span class="eye rv">Програма</span>
       <h2 class="rv"><span class="first">Що</span> ти <em>дізнаєшся</em></h2>
       
@@ -521,6 +531,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 
   <section class="sec" id="who">
     <div class="wrap">
+      <span class="sig sig-who" aria-hidden="true">made for you</span>
       <span class="eye rv">Для кого</span>
       <h2 class="rv"><span class="first">Чи</span> підійде <em>(тобі)</em></h2>
       <div class="fit">
@@ -554,7 +565,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
       <h2><span class="first">Привіт,</span> <em>я Алена!</em></h2>
       <p class="about-line">Вже 5+ років мій контент приносить клієнтам заявки і гроші. На майстер-класі я поділюся, як я це роблю!</p>
       <div class="about-video"><video src="video/pro-mene.mp4" poster="video/pro-mene.jpg" controls playsinline preload="metadata"></video></div>
-      <a class="pill fill" href="#register">Забрати моє безкоштовне місце <span class="ar">→</span></a><i class="chev"></i>
+      <a class="pill fill" href="#register">Забрати моє безкоштовне місце <span class="ar">→</span></a><span class="sig sig-about" aria-hidden="true">with love, Alena</span><i class="chev"></i>
     </div>
   </section>
 
@@ -824,6 +835,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 
   <section class="cta dark">
     <div class="wrap">
+      <span class="sig sig-cta" aria-hidden="true">see you live</span>
       <span class="eye rv"><span data-date>19 грудня</span> · наживо</span>
       <h2 class="rv"><span class="first">Забронюй</span> <em>місце</em></h2>
       <div class="ptimer" data-deadline><b data-b="m">10</b><span>:</span><b data-b="s">00</b></div>
