@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/ladybug.svg">
+<title>Сценарій на мільйон · повна версія · Alena Solovejko</title>
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-300-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--paper:#f7f0e4;--card:#fffaf2;--ink:#21161a;--soft:#6f6266;--line:#e3d6c3;--wine:#6b1e2a;--wine-d:#3d0f17;--gold:#b08d57;--gold-l:#e3cb98}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.7 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.25;margin:0}
+h1 em,h2 em,h3 em{color:var(--wine);font-style:italic}
+p{margin:0 0 14px}
+b,strong{font-weight:400;color:var(--wine)}
+a{color:var(--wine)}
+.top{position:sticky;top:0;z-index:20;background:rgba(247,240,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:"Playfair Display",serif;font-size:19px;text-decoration:none;color:var(--ink)}
+.logo em{color:var(--wine)}
+.toc-btn{border:1px solid var(--gold);background:none;border-radius:999px;padding:7px 16px;font:300 14px "IBM Plex Sans";color:var(--ink);cursor:pointer}
+.toc{display:none;position:fixed;inset:58px 0 0;z-index:19;background:var(--paper);overflow:auto;padding:20px 0 40px}
+.toc.on{display:block}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:"Playfair Display",serif;font-size:20px}
+.toc a span{font:400 13px "IBM Plex Sans";color:var(--gold);min-width:26px}
+.hero{padding:56px 0 40px;text-align:center}
+.eye{display:inline-block;font:400 12px "IBM Plex Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,9vw,62px);line-height:1.15}
+.hero h1 em{display:block}
+.hero .lead{max-width:560px;margin:22px auto 0;font-size:18px;color:var(--soft)}
+.steps-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px auto 0;max-width:620px}
+.steps-mini a{border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;margin:10px 0 0}
+.intro p:last-child{margin:0}
+section.step{padding:56px 0 8px}
+.step-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.num{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:22px;color:var(--wine);background:var(--card)}
+.step-head h2{font-size:clamp(28px,6.5vw,40px);padding-top:4px}
+h3{font-size:23px;margin:30px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0}
+.card.wine{background:linear-gradient(160deg,var(--wine),var(--wine-d));border:none;color:#f3e7d6}
+.card.wine b{color:var(--gold-l)}
+.card.wine h3{color:#fff;margin-top:0}
+.card.gold{border-color:var(--gold);background:#fbf3e3}
+.label{display:block;font:400 12px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.card.wine .label{color:var(--gold-l)}
+.quote{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--wine);margin:0}
+.card.wine .quote{color:#fff}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+ul.check li::before{content:"✓";background:none;width:auto;height:auto;top:10px;left:2px;color:var(--wine)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.mini h4{font:400 18px "Playfair Display",serif;margin:0 0 6px;color:var(--wine)}
+.mini p{font-size:15px;margin:0;color:var(--soft)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl th{font:400 12px "IBM Plex Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:#fbf3e3}
+.tbl td:first-child{font-family:"Playfair Display",serif;font-size:17px;color:var(--wine);white-space:nowrap}
+.ladder{margin:18px 0}
+.rung{display:flex;gap:14px;align-items:stretch;margin-bottom:8px}
+.rung .n{flex:none;width:44px;border-radius:14px;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:20px}
+.rung:nth-child(1) .n{background:#a88457}.rung:nth-child(2) .n{background:#98744a}.rung:nth-child(3) .n{background:#86583d}.rung:nth-child(4) .n{background:#763c32}.rung:nth-child(5) .n{background:#6b1e2a}.rung:nth-child(6) .n{background:#3d0f17}
+.rung .t{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rung .t b{display:block;font-family:"Playfair Display",serif;font-size:18px}
+.rung .t span{font-size:15px;color:var(--soft)}
+.split{display:flex;height:46px;border-radius:999px;overflow:hidden;margin:16px 0 8px;font-size:14px}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff}
+.flow{counter-reset:f;margin:16px 0}
+.flow .b{position:relative;padding:14px 16px 14px 60px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.flow .b::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;color:var(--wine)}
+.flow .b b{display:block;font-family:"Playfair Display",serif;font-size:18px}
+.flow .b span{font-size:15px;color:var(--soft)}
+.pill{display:inline-block;border-radius:999px;padding:14px 26px;text-decoration:none;font:400 16px "IBM Plex Sans"}
+.pill.fill{background:var(--wine);color:#f7f0e4}
+.pill.gold{background:linear-gradient(135deg,#e3cb98,#b08d57);color:#2a1014}
+.final{margin:64px 0 0;padding:56px 0;background:linear-gradient(160deg,var(--wine),var(--wine-d));color:#f3e7d6;text-align:center}
+.final h2{color:#fff;font-size:clamp(30px,7vw,44px)}
+.final h2 em{color:var(--gold-l)}
+.final p{max-width:540px;margin:18px auto 26px}
+footer{padding:26px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
+.src{font-size:13px;color:var(--soft)}
+@media (max-width:620px){
+  body{font-size:16px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .tbl{font-size:14px}.tbl th,.tbl td{padding:10px}
+  .tbl td:first-child{white-space:normal;font-size:15px}
+  .tbl{table-layout:fixed;font-size:13.5px}.tbl th,.tbl td{padding:9px 8px;overflow-wrap:break-word;}.tbl th{font-size:10.5px;letter-spacing:.06em}
+  .step-head{gap:14px}.num{width:46px;height:46px;font-size:19px}
+}
+
+/* ===== магія ===== */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#7a2432 0%,#4a1119 55%,#2a080d 100%);color:#f3e7d6;padding:70px 0 60px}
+.hero h1{color:#fff}.hero h1 em{color:var(--gold-l)}
+.hero .lead{color:#e8d8c4}
+.hero .eye{color:var(--gold-l)}
+.hero .steps-mini a{background:rgba(255,250,242,.06);color:#f3e7d6;border-color:rgba(227,203,152,.55)}
+.hero .wrap{position:relative;z-index:2}
+.sparks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.seal{width:68px;height:80px;filter:drop-shadow(0 0 14px rgba(227,203,152,.35));margin:0 auto 18px;display:block;animation:sealIn 1.2s cubic-bezier(.2,.8,.2,1) both,float 6s ease-in-out 1.2s infinite}
+@keyframes sealIn{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.shimmer{background:linear-gradient(100deg,#e3cb98 20%,#fff6dc 40%,#e3cb98 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shim 4.5s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.hero-cta{margin-top:26px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.num{position:relative;transition:box-shadow .6s}
+.rv.in .num,.step-head.in .num{box-shadow:0 0 0 6px rgba(176,141,87,.12),0 0 26px rgba(176,141,87,.45);animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 6px rgba(176,141,87,.10),0 0 18px rgba(176,141,87,.30)}50%{box-shadow:0 0 0 8px rgba(176,141,87,.16),0 0 34px rgba(176,141,87,.6)}}
+body{background-image:radial-gradient(rgba(176,141,87,.07) 1px,transparent 1px);background-size:22px 22px}
+.card,.mini,.tbl,.rung .t,.flow .b{transition:transform .35s ease,box-shadow .35s ease}
+.mini:hover,.flow .b:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(107,30,42,.10)}
+.trail{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:99;background:radial-gradient(#fff6dc,#e3cb98 60%,transparent 70%);animation:trail .9s ease-out forwards}
+@keyframes trail{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+.final{position:relative;overflow:hidden}.final .wrap{position:relative;z-index:2}
+
+/* ===== конструктор ===== */
+.builder{position:relative;background:linear-gradient(160deg,#fffaf2,#f6ead6);border:1px solid var(--gold);border-radius:28px;padding:24px 20px;margin:20px 0;box-shadow:0 20px 50px rgba(107,30,42,.10)}
+.b-progress{display:flex;gap:6px;margin:4px 0 20px}
+.b-progress i{flex:1;height:6px;border-radius:9px;background:var(--line);transition:background .5s}
+.b-progress i.on{background:linear-gradient(90deg,#b08d57,#e3cb98)}
+.b-step{display:none;animation:bIn .55s cubic-bezier(.2,.8,.2,1)}
+.b-step.on{display:block}
+@keyframes bIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.b-step h3{margin:0 0 6px}
+.b-step .hint{font-size:14px;color:var(--soft);margin:0 0 14px}
+.fld{margin:0 0 14px}
+.fld label{display:block;font:400 13px "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.fld textarea,.fld input{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;font:300 16px/1.5 "IBM Plex Sans";color:var(--ink);resize:vertical;transition:border-color .3s,box-shadow .3s}
+.fld textarea:focus,.fld input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(176,141,87,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1px solid var(--gold);background:#fff;border-radius:999px;padding:8px 14px;font:300 14px "IBM Plex Sans";color:var(--ink);cursor:pointer;transition:all .25s}
+.chip.on,.chip:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tmpl{font-size:14px;color:var(--soft);background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.b-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{border:none;border-radius:999px;padding:13px 22px;font:400 15px "IBM Plex Sans";cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.fill{background:var(--wine);color:#f7f0e4}
+.btn.gold{background:linear-gradient(135deg,#e3cb98,#b08d57);color:#2a1014}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--ink)}
+.result{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;white-space:pre-wrap;font-size:16px;line-height:1.7}
+.result .bl{display:block;font:400 12px "IBM Plex Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:14px 0 2px}
+.result .bl:first-child{margin-top:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.stats span{border-radius:999px;padding:6px 12px;font-size:13px;background:#fbf3e3;border:1px solid var(--line)}
+.stats span.warn{background:#fbe9e6;border-color:#e3b3a8;color:#7a2432}
+.stats span.ok{background:#eef4e6;border-color:#c8d9b3;color:#3d5a20}
+.magic-burst{position:absolute;pointer-events:none;inset:0;overflow:hidden;border-radius:28px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.hero h1 em{display:inline}
+.formulas{display:grid;gap:10px;margin:16px 0}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fm .label{margin-bottom:4px}
+.fm .tpl{font-size:15px;color:var(--soft);margin:2px 0 8px}
+.fm .quote{font-size:19px}
+.mini-btn{border:1px solid var(--gold);background:none;border-radius:999px;padding:6px 14px;font:300 14px "IBM Plex Sans";color:var(--wine);cursor:pointer;margin-top:10px}
+.mini-btn:hover{background:#fbf3e3}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:1px solid var(--gold);background:var(--card);border-radius:999px;padding:7px 14px;font:300 14px "IBM Plex Sans";color:var(--ink);cursor:pointer;white-space:nowrap}
+.filters button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font:300 16px "IBM Plex Sans";color:var(--ink);outline:none;margin:6px 0 10px}
+.search:focus{border-color:var(--gold)}
+.hk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.hk .t{font-family:"Playfair Display",serif;font-size:17px;line-height:1.45}
+.hk .e{font-size:14.5px;color:var(--soft);margin-top:6px}
+.hk .mini-btn{margin-top:8px;padding:4px 12px;font-size:13px}
+.more{display:block;margin:6px auto 0}
+.cnt{font-size:13px;color:var(--gold);margin-bottom:8px}
+details.tech{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;padding:0 16px}
+details.tech summary{list-style:none;cursor:pointer;padding:14px 0;font-family:"Playfair Display",serif;font-size:18px;display:flex;justify-content:space-between;gap:10px}
+details.tech summary::-webkit-details-marker{display:none}
+details.tech summary::after{content:"+";color:var(--gold);font-family:"IBM Plex Sans"}
+details.tech[open] summary::after{content:"–"}
+details.tech p{font-size:15px;margin:0 0 10px}
+details.tech .when{color:var(--soft)}
+details.tech .ex{font-family:"Playfair Display",serif;font-style:italic;color:var(--wine);padding-bottom:14px}
+.bld{background:var(--card);border:1px solid var(--gold);border-radius:24px;padding:22px;margin-top:18px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font:400 15px "IBM Plex Sans";margin-bottom:6px}
+.fld .h{font-size:13.5px;color:var(--soft);margin:-2px 0 6px}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;font:300 16px/1.5 "IBM Plex Sans";color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.fld textarea{min-height:80px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--gold)}
+.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chipset button{border:1px solid var(--gold);background:var(--paper);border-radius:999px;padding:6px 12px;font:300 13.5px "IBM Plex Sans";color:var(--ink);cursor:pointer}
+.chipset button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.tip{font-size:14px;color:var(--wine);background:#fbf3e3;border-radius:12px;padding:9px 12px;margin-top:6px}
+.grp{font:400 12px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:22px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.grp:first-child{border-top:none;padding-top:0;margin-top:0}
+.out{background:linear-gradient(160deg,var(--wine),var(--wine-d));color:#f3e7d6;border-radius:22px;padding:22px;margin-top:18px;white-space:pre-wrap;font-size:16px;line-height:1.65}
+.out .lb{display:block;font:400 11.5px "IBM Plex Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);margin-top:14px;white-space:normal}
+.out .lb:first-child{margin-top:0}
+.out .ph{opacity:.45;font-style:italic}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;color:var(--soft);margin:10px 2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button{flex:1 1 180px;border:none;border-radius:999px;padding:14px 18px;font:400 15px "IBM Plex Sans";cursor:pointer}
+.btns .b1{background:var(--wine);color:#fff}
+.btns .b2{background:linear-gradient(135deg,#e3cb98,#b08d57);color:#2a1014}
+.btns .b3{background:none;border:1px solid var(--line);color:var(--soft);flex:0 1 auto}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+.ck label:last-child{border-bottom:none}
+.ck input{width:20px;height:20px;accent-color:var(--wine);flex:none;margin-top:3px}
+.score{font-family:"Playfair Display",serif;font-size:20px;color:var(--wine);margin-top:12px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px auto 26px;max-width:620px;text-align:left}
+.offer{background:rgba(255,255,255,.07);border:1px solid rgba(227,203,152,.4);border-radius:20px;padding:18px}
+.offer .label{color:var(--gold-l)}
+.offer h3{color:#fff;font-size:22px;margin:0 0 8px}
+.offer p{margin:0;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;font-size:15px;transition:.3s;z-index:50;white-space:nowrap}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media (max-width:620px){.offers{grid-template-columns:1fr}.bld{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="#">Alena <em>Solovejko</em></a><button class="toc-btn" id="tocBtn">Зміст</button></div></header>
+<nav class="toc" id="toc"><div class="wrap">
+<a href="#s1"><span>01</span>Система за одну хвилину</a>
+<a href="#s2"><span>02</span>8 формул хука</a>
+<a href="#s3"><span>03</span>Бібліотека 130 хуків</a>
+<a href="#s4"><span>04</span>40 тригерів</a>
+<a href="#builder"><span>✦</span>Конструктор сценарію</a>
+<a href="#s6"><span>05</span>Чекліст перед зйомкою</a>
+<a href="#final"><span>✦</span>Розбір твого блогу</a>
+</div></nav>
+
+<main>
+<section class="hero"><div class="wrap">
+<span class="eye">Гайд · повна версія</span>
+<h1>Сценарій <em>на&nbsp;мільйон</em></h1>
+<p class="lead">Усі мої інструменти в одному місці: 8 формул хука, 130 готових перших фраз, 40 тригерів і конструктор, який збирає сценарій за моєю системою</p>
+<div class="steps-mini"><a href="#s1">Система</a><a href="#s2">Формули</a><a href="#s3">130 хуків</a><a href="#s4">Тригери</a><a href="#builder">✦ Конструктор</a></div>
+</div></section>
+
+<div class="wrap">
+<div class="intro"><p>Привіт, я Алена! 5+ років я пишу сценарії для клієнтів. За цією системою рілс моїх клієнтів набрали 8M+ переглядів, а один запуск з 6 відео приніс $7 500 і 56 заявок за 4 тижні.</p><p>Тут без води: коротко система, а далі інструменти, якими ти користуватимешся щоразу, коли сідаєш писати сценарій. Можеш починати одразу з конструктора, а решту відкривати, коли застрягнеш!</p></div>
+
+<section class="step" id="s1">
+<div class="step-head"><div class="num">1</div><h2>Система <em>за&nbsp;одну хвилину</em></h2></div>
+<p>Кожен рілс має свою задачу: одне відео приводить нових людей, друге прогріває, третє продає. Щоб зрозуміти, яке відео знімати сьогодні, спершу визнач, де зараз твоя людина.</p>
+<h3>Сходи Ханта</h3>
+<div class="ladder"><div class="rung"><div class="n">0</div><div class="t"><b>Проблеми немає</b><span>Живе в дискомфорті і думає, що так у всіх</span></div></div><div class="rung"><div class="n">1</div><div class="t"><b>Проблема є</b><span>Бачить, що щось не так, але не знає чому</span></div></div><div class="rung"><div class="n">2</div><div class="t"><b>Шукає рішення</b><span>Пробує курси, рекламу, поради</span></div></div><div class="rung"><div class="n">3</div><div class="t"><b>Рішення знайдено</b><span>Порівнює варіанти</span></div></div><div class="rung"><div class="n">4</div><div class="t"><b>Сумніви</b><span>«А раптом у мене не вийде?»</span></div></div><div class="rung"><div class="n">5</div><div class="t"><b>Покупка</b><span>Готова купити, просто запроси</span></div></div></div>
+<p>Кожну сходинку описуй ситуативкою, тобто конкретною сценою з життя людини, а не діагнозом на кшталт «я лінива». Одне відео веде людину лише на одну сходинку вище.</p>
+<h3>30 / 50 / 20</h3>
+<div class="split"><div style="flex:30;background:#a88457">30% · трафік</div><div style="flex:50;background:#86583d">50% · прогрів</div><div style="flex:20;background:var(--wine)">20%</div></div>
+<p class="src">30% трафік, 50% прогрів і 20% продаж. На 10 рілс це 3 широкі теми для нових людей, 5 прогрівних (сходинки 1–4) і 2 з прямим закликом</p>
+<h3>Воронка в одному відео</h3>
+<p>Рілс починається з цікавої історії з іншого світу і поступово приводить людину до тебе:</p>
+<div class="flow"><div class="b"><b>Хук</b><span>Історія з іншого світу з сильним людським тригером</span></div><div class="b"><b>Деталі</b><span>2–3 живі факти: рік, ім'я, цифра</span></div><div class="b"><b>Розрив</b><span>Несподіваний поворот: «а насправді…»</span></div><div class="b"><b>Назва прийому</b><span>Як це називається, і одразу простими словами</span></div><div class="b"><b>Міст</b><span>«А тепер ти…» і ситуативка, в якій глядач впізнає себе</span></div><div class="b"><b>Інсайт</b><span>Одна фраза, яку хочеться переслати</span></div><div class="b"><b>Висновки</b><span>2–3 пункти, останній з жартом</span></div><div class="b"><b>Заклик</b><span>Одна дія: кодове слово</span></div></div>
+<div class="card gold"><span class="label">Головне правило</span><p style="margin:0">Спочатку обирай ситуативку, а вже під неї шукай історію з тією самою емоцією: сором до сорому, страх до страху. Тоді перехід «а тепер ти» звучить природно, а не як стрибок з іншої теми!</p></div>
+</section>
+
+<section class="step" id="s2">
+<div class="step-head"><div class="num">2</div><h2>8 формул <em>хука</em></h2></div>
+<p>Instagram сам показує, скільки людей перегорнули рілс у перші 3 секунди. Тобто хук вирішує, чи побачать решту відео взагалі. Обери формулу, натисни «У конструктор» і підстав свої слова.</p>
+<div class="formulas"><div class="fm"><span class="label">Як + дія + так, що + результат</span><p class="tpl">Обіцянка конкретного способу і результату, який хочеться отримати</p><p class="quote">«Як підняти ціну вдвічі так, що клієнти ще й подякують»</p><button class="mini-btn" data-hook="Як [дія] так, що [бажаний результат]" data-f="Як + дія + так, що + результат">У конструктор →</button></div><div class="fm"><span class="label">Ефект плітки</span><p class="tpl">Чужа історія або секрет, який ніби не мали розповідати. Мозок не може не дослухати</p><p class="quote">«Мені написала дівчина, яка платила SMM-ниці $500 на місяць. Те, що я побачила в її акаунті…»</p><button class="mini-btn" data-hook="Мені написав(ла) [хто], і те, що я побачила в [де]…" data-f="Ефект плітки">У конструктор →</button></div><div class="fm"><span class="label">Два табори</span><p class="tpl">Ділиш людей на дві групи, і кожен глядач миттю перевіряє, в якій він</p><p class="quote">«Є ті, хто продає години, і ті, хто продає результат. Ти з яких?»</p><button class="mini-btn" data-hook="Є ті, хто [варіант 1], і ті, хто [варіант 2]. Ти з яких?" data-f="Два табори">У конструктор →</button></div><div class="fm"><span class="label">Історія з іншого світу</span><p class="tpl">Дивна історія з сильним людським тригером, яка потім звужується до твоєї теми</p><p class="quote">«Одне речення коштувало йому 500 мільйонів фунтів»</p><button class="mini-btn" data-hook="[Що] коштувало [кому] [цифра або наслідок]" data-f="Історія з іншого світу">У конструктор →</button></div><div class="fm"><span class="label">Ситуативка</span><p class="tpl">Коротка фраза-хук, а за нею сцена, в якій людина впізнає себе</p><p class="quote">«Пів на першу ночі, голосове на 4 хвилини: „Зайко, а можна ще одну сторіс?“»</p><button class="mini-btn" data-hook="[Час і місце], [що відбувається]: „[жива пряма мова]“" data-f="Ситуативка">У конструктор →</button></div><div class="fm"><span class="label">Абсурд</span><p class="tpl">Загальноприйняте + «але» + дикий поворот</p><p class="quote">«Чим менше в тебе кейсів, тим легше продати перший продукт»</p><button class="mini-btn" data-hook="Чим менше [звичне], тим легше [результат]" data-f="Абсурд">У конструктор →</button></div><div class="fm"><span class="label">Зрадник</span><p class="tpl">Ти, людина з професії, кажеш те, що «своїм» казати не можна</p><p class="quote">«Я маркетолог, і я вважаю, що звіти з охопленнями треба викинути»</p><button class="mini-btn" data-hook="Я [професія], і я вважаю, що [обов&#x27;язкове для всіх] треба викинути" data-f="Зрадник">У конструктор →</button></div><div class="fm"><span class="label">Жертва</span><p class="tpl">Зі мною сталося погане, і це найкраще, що зі мною траплялося</p><p class="quote">«Мені запропонували $1 000, а я відмовилась. І це було найкраще рішення»</p><button class="mini-btn" data-hook="Мені [неприємне], і це було найкраще, що зі мною траплялося" data-f="Жертва">У конструктор →</button></div></div>
+<p class="src">Правило 80/20: 80% звичайного контенту і 20% провокацій. Після різкого відео наступне знімай спокійним, і в кожній провокації мають бути аргументи.</p>
+</section>
+
+<section class="step" id="s3">
+<div class="step-head"><div class="num">3</div><h2>Бібліотека <em>130 хуків</em></h2></div>
+<p>Готові шаблони перших фраз з прикладами. Слова в квадратних дужках заміни на свої, а кнопка «У сценарій» одразу перенесе хук у конструктор.</p>
+<div class="filters" id="hf"></div>
+<input class="search" id="hq" placeholder="Пошук: ціна, клієнти, сон…" aria-label="Пошук хука">
+<div class="cnt" id="hc"></div>
+<div id="hl"></div>
+<button class="mini-btn more" id="hm">Показати ще</button>
+</section>
+
+<section class="step" id="s4">
+<div class="step-head"><div class="num">4</div><h2>40 <em>тригерів</em></h2></div>
+<p>Тригер не замінює тему, це спеція в готовий сценарій. Одного-двох на рілс достатньо. Межа одна: жодного тиску на вразливих людей і страху смерті.</p>
+<input class="search" id="tq" placeholder="Пошук: історія, довіра, ціна…" aria-label="Пошук тригера">
+<div id="tl"></div>
+</section>
+
+<section class="step" id="builder">
+<div class="step-head"><div class="num">✦</div><h2>Конструктор <em>сценарію</em></h2></div>
+<p>Заповнюй поля зверху вниз, а сценарій збирається внизу наживо. Усе зберігається в браузері, тож можна повернутись пізніше. Кнопка «Промпт для ШІ» дасть готове завдання для ChatGPT чи Claude, щоб доробити текст твоїм голосом!</p>
+<form class="bld" id="bf" autocomplete="off" onsubmit="return false">
+<div class="grp">Задача відео</div>
+<div class="fld"><label>Тип відео</label><div class="chipset" data-name="type"><button type="button">Трафік</button><button type="button">Прогрів</button><button type="button">Продаж</button></div><div class="tip" id="typeTip" hidden></div></div>
+<div class="fld"><label>Сходинка Ханта твоєї людини</label><select name="hunt"><option value="">Обери сходинку</option><option value="0">0 · Проблеми немає</option><option value="1">1 · Проблема є</option><option value="2">2 · Шукає рішення</option><option value="3">3 · Рішення знайдено</option><option value="4">4 · Сумніви</option><option value="5">5 · Покупка</option></select><div class="tip" id="huntTip" hidden></div></div>
+<div class="fld"><label>Для кого це відео</label><input name="who" placeholder="SMM-ниця, веде 5 клієнтів по $300 і не має часу на свій блог"></div>
+
+<div class="grp">Хук</div>
+<div class="fld"><label>Формула</label><div class="chipset" data-name="formula"><button type="button" data-t="Як [дія] так, що [бажаний результат]">Як + дія + так, що + результат</button><button type="button" data-t="Мені написав(ла) [хто], і те, що я побачила в [де]…">Ефект плітки</button><button type="button" data-t="Є ті, хто [варіант 1], і ті, хто [варіант 2]. Ти з яких?">Два табори</button><button type="button" data-t="[Що] коштувало [кому] [цифра або наслідок]">Історія з іншого світу</button><button type="button" data-t="[Час і місце], [що відбувається]: „[жива пряма мова]“">Ситуативка</button><button type="button" data-t="Чим менше [звичне], тим легше [результат]">Абсурд</button><button type="button" data-t="Я [професія], і я вважаю, що [обов&#x27;язкове для всіх] треба викинути">Зрадник</button><button type="button" data-t="Мені [неприємне], і це було найкраще, що зі мною траплялося">Жертва</button></div><input name="hook" placeholder="Перша фраза на 3 секунди"></div>
+
+<div class="grp">Воронка в одному відео</div>
+<div class="fld"><label>Історія з іншого світу + деталі</label><p class="h">З тією самою емоцією, що й ситуативка. Рік, ім'я, цифра, що відчували люди</p><textarea name="story" placeholder="1991 рік. Джеральд Ратнер на конференції жартує, що його прикраси дешеві, бо це мотлох. За кілька днів компанія втрачає 500 мільйонів фунтів"></textarea></div>
+<div class="fld"><label>Розрив і назва прийому</label><p class="h">«А насправді…» і як це називається простими словами</p><input name="twist" placeholder="Це називається ефект Ратнера: коли ти сам знецінюєш те, що продаєш"></div>
+<div class="fld"><label>Міст «а тепер ти…» і ситуативка</label><p class="h">Коротко, думками самої людини, щоб вона впізнала себе</p><textarea name="bridge" placeholder="А тепер ти. Клієнтка питає ціну, а ти: «Ну… можна за $300, якщо що»"></textarea></div>
+<div class="fld"><label>Інсайт</label><input name="insight" placeholder="Клієнт ніколи не оцінить тебе дорожче, ніж оцінюєш себе ти"></div>
+<div class="fld"><label>Висновки</label><p class="h">2–3 коротких пункти, кожен з нового рядка. Останній з жартом</p><textarea name="out" placeholder="Не знецінюй свою роботу словами&#10;Називай ціну спокійно і роби паузу&#10;І ніколи не кажи «мотлох», навіть про старий ноутбук"></textarea></div>
+
+<div class="grp">Заклик</div>
+<div class="fld"><label>Кодове слово і що людина отримає</label><input name="cta" placeholder="Напиши «ЦІНА» в коментарях, і я надішлю чекліст, як піднімати ціни"></div>
+</form>
+<div class="out" id="out"></div>
+<div class="meta"><span id="wc">0 слів</span><span id="dur"></span></div>
+<div class="btns"><button class="b1" id="copyS">Скопіювати сценарій</button><button class="b2" id="copyP">Промпт для ШІ</button><button class="b3" id="clr">Очистити</button></div>
+</section>
+
+<section class="step" id="s6">
+<div class="step-head"><div class="num">5</div><h2>Чекліст <em>перед зйомкою</em></h2></div>
+<div class="card ck" id="ck"><label><input type="checkbox" id="ck0"><span>Я знаю, на якій сходинці Ханта моя людина, і відео веде її на наступну</span></label><label><input type="checkbox" id="ck1"><span>У відео є ситуативка, в якій людина впізнає себе</span></label><label><input type="checkbox" id="ck2"><span>Перша фраза звучить одразу, без «привіт» і «сьогодні розкажу»</span></label><label><input type="checkbox" id="ck3"><span>Історія має ту саму емоцію, що й ситуативка: сором до сорому, страх до страху</span></label><label><input type="checkbox" id="ck4"><span>Є міст «а тепер ти», і перехід звучить природно</span></label><label><input type="checkbox" id="ck5"><span>Є інсайт, який хочеться переслати подрузі</span></label><label><input type="checkbox" id="ck6"><span>Кожне складне слово пояснене простими словами</span></label><label><input type="checkbox" id="ck7"><span>Факти й цифри я перевірила за джерелами</span></label><label><input type="checkbox" id="ck8"><span>У кінці я прошу тільки про одну дію</span></label><label><input type="checkbox" id="ck9"><span>Я прочитала текст уголос, і він звучить як я</span></label></div>
+<div class="score" id="score"></div>
+</section>
+</div>
+
+<section class="final" id="final"><div class="wrap">
+<span class="eye" style="color:var(--gold-l)">Наступний крок</span>
+<h2>Хочеш, щоб я подивилась <em>твій блог особисто?</em></h2>
+<p>Гайд дає систему, а на консультації я накладаю її на тебе: дивлюсь профіль і відео, показую, де губляться заявки, і ми разом складаємо план на наступні 2 тижні.</p>
+<div class="offers">
+<div class="offer"><span class="label">Консультація · $100</span><h3>Під твій запит</h3><p>Одне питання, яке не дає рухатись далі: ціна, продукт, сценарії чи стратегія. Розбираємо і знаходимо рішення.</p></div>
+<div class="offer"><span class="label">Консультація · $200</span><h3>Запит + аналіз профілю</h3><p>Я заздалегідь дивлюсь твій профіль, відео і що ти вже пробувала, а на зустрічі даю повний план дій.</p></div>
+</div>
+<a class="pill gold" href="https://ig.me/m/aleneasolovejko" target="_blank" rel="noopener">Написати «КОНСУЛЬТАЦІЯ» в директ</a>
+<p style="font-size:15px;margin-top:22px;opacity:.85">А якщо хочеш спочатку побачити, як я працюю, приходь на мій безкоштовний <a href="../" style="color:var(--gold-l)">майстер-клас наживо</a></p>
+</div></section>
+<footer>© Alena Solovejko · <a href="https://instagram.com/aleneasolovejko">@aleneasolovejko</a></footer>
+<div class="toast" id="toast"></div>
+</main>
+<script>
+var HOOKS={"cats": ["Попередження та заборони", "«Чому»-хуки", "«Як»-хуки", "Числові хуки", "Особиста історія / результат", "Порівняння / вибір", "Заклик до дії", "Секрет / інсайд", "Історія + інтрига + досвід", "Досвід + стиснуті терміни", "Біль + впізнавання + конкретика"], "hooks": [{"n": 1, "c": 0, "t": "Ніколи не [дія] без цих [число] [інструмент/налаштування]", "e": "Ніколи не йди в прямий ефір без цих 5 питань до себе"}, {"n": 2, "c": 0, "t": "Не [дія], якщо в тебе немає [умова]", "e": "Не запускай рекламу, якщо в тебе немає системи аналітики"}, {"n": 3, "c": 0, "t": "Ніколи не дозволяй [кому/чому] [негативна дія]. Замість цього зроби це", "e": "Ніколи не дозволяй клієнтам диктувати ціни. Замість цього зроби це"}, {"n": 4, "c": 0, "t": "Перестань [негативна дія], поки не стало надто пізно", "e": "Перестань шукати мотивацію ззовні, поки не втратив себе"}, {"n": 5, "c": 0, "t": "Не роби [дія] у [рік], це більше не працює", "e": "Не викладай рілс без хука у 2026, це більше не працює"}, {"n": 6, "c": 0, "t": "Припини [дія], якщо хочеш [бажаний результат]", "e": "Припини придушувати емоції, якщо хочеш здорових стосунків"}, {"n": 7, "c": 0, "t": "Ніколи не кажи [фраза/слово], якщо хочеш [результат]", "e": "Ніколи не кажи «у нас дешевше», якщо хочеш преміум-клієнтів"}, {"n": 8, "c": 0, "t": "Не витрачай [ресурс] на [дія], поки не дізнаєшся це", "e": "Не витрачай гроші на рекламу, поки не дізнаєшся це"}, {"n": 9, "c": 0, "t": "Стоп! Не [дія], поки не подивишся це відео", "e": "Стоп! Не став цілі на рік, поки не подивишся це відео"}, {"n": 10, "c": 0, "t": "Не купуй [продукт/послугу] без цих [число] перевірок", "e": "Не купуй курс з блогінгу без цих 3 перевірок"}, {"n": 11, "c": 0, "t": "Ніколи не довіряй [кому/чому], які [дія]", "e": "Ніколи не довіряй експертам, які обіцяють мільйон за місяць"}, {"n": 12, "c": 0, "t": "Не починай [процес] без цього [інструмент/знання]", "e": "Не починай просування без розуміння своєї аудиторії"}, {"n": 13, "c": 0, "t": "Припини використовувати [старий метод] у [рік]", "e": "Припини писати «підписуйтесь» у кінці рілс у 2026"}, {"n": 14, "c": 0, "t": "Не вір [кому/чому], коли вони говорять про [тема]", "e": "Не вір гуру, коли вони говорять про легкі гроші"}, {"n": 15, "c": 0, "t": "Ніколи не [дія] після [час/подія]", "e": "Ніколи не називай ціну одразу після першого «скільки коштує?»"}, {"n": 16, "c": 1, "t": "Чому [відома персона/експерт] не робить те, що радять для [твоєї аудиторії]?", "e": "Чому топові блогери не знімають тренди, які радять усім початківцям?"}, {"n": 17, "c": 1, "t": "Чому [твоїй аудиторії] обов'язково потрібно [дія]?", "e": "Чому експертам обов'язково потрібно показувати обличчя в рілс?"}, {"n": 18, "c": 1, "t": "Чому [відсоток]% людей не можуть [досягнення/результат]?", "e": "Чому 90% експертів не отримують жодної заявки з рілс?"}, {"n": 19, "c": 1, "t": "Чому ніхто не каже, що [інструмент/метод] вирішує [проблема] за [час]?", "e": "Чому ніхто не каже, що одна закріплена сторіс вирішує проблему порожнього директу за тиждень?"}, {"n": 20, "c": 1, "t": "Чому [професія/бізнес] заробляє більше, ніж [інша професія]?", "e": "Чому нутриціолог в онлайні заробляє більше за дієтолога в клініці?"}, {"n": 21, "c": 1, "t": "Чому [дія] вбиває твій [бізнес/результат/стосунки]?", "e": "Чому перфекціонізм вбиває твою самооцінку?"}, {"n": 22, "c": 1, "t": "Чому всі використовують [популярний метод], хоча є [альтернатива]?", "e": "Чому всі використовують таргет, хоча є органічний трафік?"}, {"n": 23, "c": 1, "t": "Чому [твоя аудиторія] бояться [дія/зміна]?", "e": "Чому підприємці бояться делегувати?"}, {"n": 24, "c": 1, "t": "Чому [інструмент/метод] працює для всіх, крім тебе?", "e": "Чому афірмації працюють для всіх, крім тебе?"}, {"n": 25, "c": 1, "t": "Чому в [рік] більше не можна [застаріла дія]?", "e": "Чому у 2026 більше не працює «просто бути корисною» в блозі?"}, {"n": 26, "c": 1, "t": "Чому [експерти/професіонали] приховують цей [метод/секрет]?", "e": "Чому таргетологи мовчать про цей спосіб отримувати заявки без реклами?"}, {"n": 27, "c": 1, "t": "Чому ти досі [негативна дія], якщо можна [рішення]?", "e": "Чому ти досі купуєш рекламу, якщо можна створювати вірусний контент?"}, {"n": 28, "c": 1, "t": "Чому [більшість/відсоток] зазнають невдачі в [сфера/дія]?", "e": "Чому 80% експертів зазнають невдачі в продажах через директ?"}, {"n": 29, "c": 1, "t": "Чому [просте рішення] ефективніше за [складне рішення]?", "e": "Чому простий чек-лист ефективніший за складну систему планування?"}, {"n": 30, "c": 1, "t": "Чому я перестала [дія] і почала [альтернатива]?", "e": "Чому я перестала знімати щодня і почала знімати тричі на тиждень?"}, {"n": 31, "c": 2, "t": "Як [досягти результату] за [короткий час] без [негатив/витрати]?", "e": "Як написати сценарій рілс за 10 хвилин без мук і шаблонів з ChatGPT?"}, {"n": 32, "c": 2, "t": "Як я [вражаючий результат] за допомогою [простий інструмент]?", "e": "Як я залучила 10К підписників за допомогою одного типу контенту?"}, {"n": 33, "c": 2, "t": "Як [твоя аудиторія] може [бажана дія] і не [негативний наслідок]?", "e": "Як підприємець може відпочивати і не втрачати в доході?"}, {"n": 34, "c": 2, "t": "Як перетворити [проблема/недолік] на [перевага/можливість]?", "e": "Як перетворити страх невдачі на потужний ресурс?"}, {"n": 35, "c": 2, "t": "Як зрозуміти, що [процес/стосунки] пора [дія]?", "e": "Як зрозуміти, що пора змінювати формат свого блогу?"}, {"n": 36, "c": 2, "t": "Як [людина з твоєї ніші] досягла [результат] за [термін]?", "e": "Як моя клієнтка отримала 56 повідомлень у директ з 6 відео за місяць?"}, {"n": 37, "c": 2, "t": "Як відрізнити [хороше] від [поганого] в [сфера/тема]?", "e": "Як відрізнити робочу воронку від тієї, що зливає бюджет?"}, {"n": 38, "c": 2, "t": "Як заробити [сума] на [проста дія/навичка]?", "e": "Як заробити перші $1 000 на консультаціях з дому?"}, {"n": 39, "c": 2, "t": "Як перестати [негативна звичка] раз і назавжди?", "e": "Як перестати знецінювати свої досягнення раз і назавжди?"}, {"n": 40, "c": 2, "t": "Як [дія], якщо в тебе немає [ресурс/досвід/час]?", "e": "Як вести блог, якщо в тебе немає часу знімати щодня?"}, {"n": 41, "c": 2, "t": "Як розпізнати [проблема/обман] до того, як стало пізно?", "e": "Як розпізнати токсичного бізнес-партнера до підписання договору?"}, {"n": 42, "c": 2, "t": "Як я [дія] і отримала [несподіваний результат]?", "e": "Як я почала розбирати чужі вірусні відео і ми отримали $7 500 з 6 рілс?"}, {"n": 43, "c": 2, "t": "Як зробити так, щоб [бажане] відбувалося автоматично?", "e": "Як зробити так, щоб заявки в директ приходили автоматично?"}, {"n": 44, "c": 2, "t": "Як дізнатися свою [характеристика/призначення] за [час]?", "e": "Як дізнатися архетип свого бренду за 5 хвилин?"}, {"n": 45, "c": 2, "t": "Як [покращити щось] без [витрати/зусилля]?", "e": "Як збільшити конверсію без збільшення бюджету?"}, {"n": 46, "c": 3, "t": "[Число] [інструментів/способів], які [результат] вже сьогодні", "e": "5 фраз, які втримають глядача до кінця рілс вже сьогодні"}, {"n": 47, "c": 3, "t": "[Число] ознак, що ти [стан/проблема]", "e": "7 ознак, що твій маркетинг не працює"}, {"n": 48, "c": 3, "t": "[Число] помилок, які роблять [відсоток]% [твоя аудиторія]", "e": "3 помилки, які роблять 90% підприємців-початківців"}, {"n": 49, "c": 3, "t": "Топ-[число] [предметів/методів] для [мета] у [рік]", "e": "Топ-5 форматів рілс для експертів у 2026"}, {"n": 50, "c": 3, "t": "[Число] речей, які [експерти] роблять щодня", "e": "7 речей, які блогери із заявками роблять щодня"}, {"n": 51, "c": 3, "t": "[Число] причин, чому твій [проєкт/бізнес] не росте", "e": "5 причин, чому твій блог не росте"}, {"n": 52, "c": 3, "t": "[Число] секретів [успішних людей/компаній], про які мовчать", "e": "3 секрети мільйонних запусків, про які мовчать"}, {"n": 53, "c": 3, "t": "[Число] способів [дія] за [час/гроші]", "e": "10 способів знайти ідеї для рілс за 5 хвилин"}, {"n": 54, "c": 3, "t": "[Число] правил, які змінять твою [сферу життя]", "e": "5 правил, які змінять твою продуктивність"}, {"n": 55, "c": 3, "t": "[Число] фраз, які [результат/ефект]", "e": "3 фрази, які вбивають продажі в директі"}, {"n": 56, "c": 3, "t": "Тільки [відсоток]% знають ці [число] [факту/методу]", "e": "Тільки 10% блогерів знають ці 4 закони утримання уваги"}, {"n": 57, "c": 3, "t": "[Число] кроків від [початкова точка] до [результат]", "e": "7 кроків від першого рілс до першої заявки"}, {"n": 58, "c": 3, "t": "[Число] інструментів, які замінять [кількість] співробітників", "e": "5 інструментів, які замінять цілий відділ продажів"}, {"n": 59, "c": 3, "t": "[Число] хвилин на день для [вражаючий результат]", "e": "15 хвилин на день, щоб блог почав приносити заявки"}, {"n": 60, "c": 3, "t": "[Число] слів, які [дія на людей/ситуацію]", "e": "4 слова, після яких клієнти перестають зливатися на ціні"}, {"n": 61, "c": 4, "t": "Як я заробила [сума] на [несподіваний спосіб]", "e": "Як ми заробили $7 500 на 6 відео без реклами"}, {"n": 62, "c": 4, "t": "Від [погана ситуація] до [успіх] за [термін]", "e": "Від нуля заявок до перших клієнтів з блогу за місяць"}, {"n": 63, "c": 4, "t": "Мій [проєкт/бізнес] приніс [результат], хоча всі казали [негатив]", "e": "Мій блог приніс перших клієнтів, хоча всі казали «у твоїй ніші це не працює»"}, {"n": 64, "c": 4, "t": "[Число] [днів/місяців] і [вражаючий результат]: моя історія", "e": "90 днів рілс щодня: моя історія і чесні цифри"}, {"n": 65, "c": 4, "t": "Я досягла [результату] без [того, що зазвичай потрібно]", "e": "Я отримала перших клієнтів з блогу без реклами і великої аудиторії"}, {"n": 66, "c": 4, "t": "Ось що сталося, коли я [ризикована дія]", "e": "Ось що сталося, коли я почала говорити клієнтам правду"}, {"n": 67, "c": 4, "t": "Моя мрія коштує [велика сума], і багато хто сміється", "e": "Моя мрія коштує $100 000, і багато хто сміється"}, {"n": 68, "c": 4, "t": "Я втратила [щось важливе], але отримала [несподіваний бонус]", "e": "Я втратила головного клієнта, але здобула свободу"}, {"n": 69, "c": 4, "t": "[Термін] тому я [погана ситуація], а сьогодні [успіх]", "e": "Рік тому я боялася виступати, а сьогодні веду тренінги для 500 людей"}, {"n": 70, "c": 4, "t": "Результат, який змінив усе: [конкретне досягнення]", "e": "Результат, який змінив усе: 56 повідомлень у директ з 6 відео"}, {"n": 71, "c": 5, "t": "[Старий метод] чи [новий метод]: що обрати у [рік]?", "e": "Рілс чи каруселі: що обрати експерту у 2026?"}, {"n": 72, "c": 5, "t": "[Дорогий варіант] за [ціна] чи [дешевий] безкоштовно?", "e": "Платний трафік за мільйон чи органіка безкоштовно?"}, {"n": 73, "c": 5, "t": "Забудь [популярне], використовуй [альтернатива]", "e": "Забудь про бізнес-плани, використовуй канвас-модель"}, {"n": 74, "c": 5, "t": "[Одні] кажуть [одне], а [інші] [інше]. Хто правий?", "e": "Одні блогери кажуть знімати щодня, інші тричі на тиждень. Хто правий?"}, {"n": 75, "c": 5, "t": "Що краще: [варіант 1] чи [варіант 2] для [мета]?", "e": "Що краще для заявок: сторітелінг чи експертні поради?"}, {"n": 76, "c": 5, "t": "[Традиційний підхід] мертвий. [Новий підхід] це майбутнє", "e": "Контент-план на місяць мертвий. Контент-стратегія це майбутнє"}, {"n": 77, "c": 5, "t": "Поки ти [неефективна дія], інші [ефективна]", "e": "Поки ти налаштовуєш таргет, інші знімають рілс"}, {"n": 78, "c": 5, "t": "[Дешеве рішення] працює краще за [дороге]. Ось чому", "e": "Телеграм-канал працює краще за дорогий сайт. Ось чому"}, {"n": 79, "c": 5, "t": "[Метод А] приносить [результат 1], а [Метод Б] [результат 2]. Вибір очевидний", "e": "Мотивація приносить сплеск, а дисципліна результат. Вибір очевидний"}, {"n": 80, "c": 5, "t": "Всі використовують [популярне], я обрала [альтернативу], і ось що вийшло", "e": "Всі знімають тренди, я обрала сторітелінг, і ось що вийшло"}, {"n": 81, "c": 5, "t": "Використовуй [інструмент/метод], і [результат] прийде сам", "e": "Використовуй метод «скелет і шкіра», і ідеї для рілс прийдуть самі"}, {"n": 82, "c": 6, "t": "Зроби це [проста дія] просто зараз і здивуйся результату", "e": "Напиши 10 болів своєї аудиторії просто зараз і здивуйся осяянню"}, {"n": 83, "c": 6, "t": "Увімкни [функція/налаштування] і забудь про [проблему]", "e": "Увімкни автоматизацію і забудь про рутину"}, {"n": 84, "c": 6, "t": "Застосуй [метод] уже сьогодні, завтра скажеш дякую", "e": "Застосуй правило «однієї цілі» вже сьогодні, завтра скажеш дякую"}, {"n": 85, "c": 6, "t": "Спробуй [незвичний спосіб] хоча б раз", "e": "Спробуй зняти рілс без жодного слова хоча б раз"}, {"n": 86, "c": 6, "t": "Почни [дія] з цього моменту, і через [термін] не впізнаєш себе", "e": "Почни записувати питання клієнтів з цього моменту, і через місяць не впізнаєш свій блог"}, {"n": 87, "c": 6, "t": "Візьми [інструмент] і зроби [результат] за [час]", "e": "Візьми ChatGPT і створи стратегію просування за годину"}, {"n": 88, "c": 6, "t": "Впровадь ці [число] правил і спостерігай, як [зміна]", "e": "Впровадь ці 3 правила і спостерігай, як зростає прибуток"}, {"n": 89, "c": 6, "t": "Заміни [старе] на [нове] і отримай [вигоду]", "e": "Заміни скарги на вдячність і отримай енергію"}, {"n": 90, "c": 6, "t": "Відкрий [інструмент/застосунок], натисни [дія] і все", "e": "Відкрий статистику рілс, глянь утримання на 3-й секунді і все"}, {"n": 91, "c": 7, "t": "Те, що [професіонали/експерти] не хочуть, щоб ти знав", "e": "Те, що SMM-агенції не хочуть, щоб ти знала"}, {"n": 92, "c": 7, "t": "Секрет [успішних людей], який коштує [великі гроші]", "e": "Секрет вірусного контенту, який коштує мільйони"}, {"n": 93, "c": 7, "t": "[Індустрія/ніша] приховує це від звичайних людей", "e": "Бізнес-гуру приховують це від початківців"}, {"n": 94, "c": 7, "t": "Метод, про який мовчать [відсоток]% [фахівців]", "e": "Метод цілепокладання, про який мовчать 95% коучів"}, {"n": 95, "c": 7, "t": "Правда про [популярну тему], яку від тебе ховають", "e": "Правда про «викладай щодня», яку від тебе ховають"}, {"n": 96, "c": 7, "t": "[Число] секретів [сфери], відомих лише інсайдерам", "e": "5 секретів вірусних рілс, відомих лише тим, хто розібрав їх сотні"}, {"n": 97, "c": 7, "t": "Що насправді означає [термін/явище]", "e": "Що насправді означає «органічне охоплення»"}, {"n": 98, "c": 7, "t": "Прихована функція [інструмент/сервіс], що змінює все", "e": "Прихована функція статистики Instagram, що показує, на якій секунді тебе гортають"}, {"n": 99, "c": 7, "t": "[Експерти] використовують це, але ніколи не розкажуть", "e": "Топ-коучі використовують це, але ніколи не розкажуть"}, {"n": 100, "c": 7, "t": "Інсайдерський спосіб [досягнення], доступний одиницям", "e": "Інсайдерський спосіб знаходити вірусні ідеї, доступний одиницям"}, {"n": 101, "c": 8, "t": "Чи можна навчитися [дія], якщо ти все життя [протилежна звичка]? Ось як я навчилася [дія] з [простий інструмент]", "e": "Чи можна навчитися вставати о 5 ранку, якщо ти все життя сова? Ось як я навчилася це робити з одного будильника"}, {"n": 102, "c": 8, "t": "Чи можна [опанувати навичку], якщо ти все життя [риса, що заважає]? Ось як я [результат] з [простий інструмент]", "e": "Чи можна навчитися говорити на камеру, якщо ти все життя соромилися себе? Ось як я зняла перший рілс з одного дубля"}, {"n": 103, "c": 8, "t": "Чи можна [корисна звичка], якщо ти все життя [шкідлива звичка]? Ось як я [результат] з [простий інструмент]", "e": "Чи можна почати відкладати гроші, якщо ти все життя витрачали все до копійки? Ось як я назбирала подушку безпеки з одного налаштування в застосунку"}, {"n": 104, "c": 8, "t": "Чи можна полюбити [дія], якщо ти все життя [ставлення до неї]? Ось як я [результат] з [малий крок]", "e": "Чи можна полюбити спорт, якщо ти все життя його ненавиділи? Ось як я почала тренуватися з 10 хвилин на день"}, {"n": 105, "c": 8, "t": "Чи можна [бажаний стан], якщо ти все життя [минулий досвід]? Ось як я [результат] з [одне правило]", "e": "Чи можна писати сценарії легко, якщо ти все життя ненавиділа писати? Ось як я пишу рілс за 10 хвилин з однієї формули"}, {"n": 106, "c": 8, "t": "Чи можна [дія], якщо ти все життя боялися [страх]? Ось як я [результат] за [короткий час]", "e": "Чи можна вести блог, якщо ти все життя боялися осуду? Ось як я опублікувала перший пост за 15 хвилин"}, {"n": 107, "c": 8, "t": "Чи можна [досягти результату], якщо ти все життя [стара роль]? Ось як я [результат] з [простий інструмент]", "e": "Чи можна почати заробляти онлайн, якщо ти все життя працювали за наймом? Ось як я знайшла перших клієнтів з одного посту"}, {"n": 108, "c": 8, "t": "Чи можна [опанувати навичку], якщо ти все життя вважали, що [обмежувальне переконання]? Ось як я [результат] з [інструмент]", "e": "Чи можна вивчити англійську, якщо ти все життя вважали, що не маєте здібностей? Ось як я заговорила за допомогою одного застосунку"}, {"n": 109, "c": 8, "t": "Чи можна перестати [негативний стан], якщо ти все життя [жили в ньому]? Ось як я [результат] з [проста техніка]", "e": "Чи можна перестати боятися камери, якщо ти все життя ховалася від фото? Ось як я звикла до камери за допомогою однієї вправи"}, {"n": 110, "c": 8, "t": "Чи можна [навести лад/зробити], якщо ти все життя [протилежне]? Ось як я [результат] за [одним правилом]", "e": "Чи можна навести лад удома, якщо ти все життя жили в хаосі? Ось як я прибираю за 15 хвилин на день за одним правилом"}, {"n": 111, "c": 9, "t": "[Число] [років/місяців] [дія], увесь мій досвід за [короткий термін]", "e": "3 роки підйому о 5 ранку, увесь мій досвід за 7 днів"}, {"n": 112, "c": 9, "t": "[Число] років у [сфера], увесь мій досвід за [короткий термін]", "e": "5 років в онлайн-продажах, увесь мій досвід за 10 хвилин"}, {"n": 113, "c": 9, "t": "[Число] [років/місяців] [заняття], увесь мій досвід за [число] [порад/кроків]", "e": "2 роки ведення блогу, увесь мій досвід за 5 порад"}, {"n": 114, "c": 9, "t": "[Число] років без [шкідлива дія], увесь мій досвід за [короткий термін]", "e": "4 роки без вигорання в блогінгу, увесь мій досвід за 3 хвилини"}, {"n": 115, "c": 9, "t": "[Число] років у [професія], увесь мій досвід за [один формат]", "e": "10 років у маркетингу, увесь мій досвід за 1 пост"}, {"n": 116, "c": 9, "t": "[Число] років роботи з [проблема], увесь мій досвід за [число] [технік/способів]", "e": "3 роки роботи з тривогою, увесь мій досвід за 5 технік"}, {"n": 117, "c": 9, "t": "[Число] років у [сфера], увесь мій досвід за [один формат]", "e": "6 років у фітнесі, увесь мій досвід за 1 рілс"}, {"n": 118, "c": 9, "t": "[Термін] щоденних [дія], увесь мій досвід за [короткий термін]", "e": "1 рік щоденних рілс, увесь мій досвід за 60 секунд"}, {"n": 119, "c": 9, "t": "[Число] років на [формат роботи], увесь мій досвід за [число] правил", "e": "8 років на віддаленці, увесь мій досвід за 7 правил"}, {"n": 120, "c": 9, "t": "[Число] років [практика], увесь мій досвід за [короткий термін]", "e": "2 роки медитації, увесь мій досвід за 3 хвилини"}, {"n": 121, "c": 10, "t": "Більшість [неефективна дія] і все одно [негативний результат]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість ставлять 5 будильників і все одно встають тільки на п'ятий. Ось 3 речі, які допомагають мені вставати з першого будильника"}, {"n": 122, "c": 10, "t": "Більшість [роблять дію] і все одно [негативний результат]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість пишуть сценарій за всіма правилами і все одно не набирають переглядів. Ось 3 речі, які допомагають мені утримувати глядача"}, {"n": 123, "c": 10, "t": "Більшість [дія щодня] і все одно [немає результату]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість знімають рілс щодня і все одно не ростуть. Ось 3 речі, які допомагають мені набирати охоплення"}, {"n": 124, "c": 10, "t": "Більшість [ставлять цілі] і все одно [негатив]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість ставлять цілі на рік і забувають про них до лютого. Ось 4 речі, які допомагають мені доводити цілі до кінця"}, {"n": 125, "c": 10, "t": "Більшість [п'ють/використовують надміру] і все одно [проблема]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість п'ють каву літрами і все одно хочуть спати. Ось 3 речі, які допомагають мені бути бадьорою без кави"}, {"n": 126, "c": 10, "t": "Більшість [ведуть систему] і все одно [не встигають]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість ведуть щоденник і все одно нічого не встигають. Ось 3 речі, які допомагають мені встигати головне"}, {"n": 127, "c": 10, "t": "Більшість [вкладають гроші/час] і все одно [немає результату]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість вкладаються в рекламу і все одно не отримують заявок. Ось 3 речі, які допомагають мені отримувати клієнтів безкоштовно"}, {"n": 128, "c": 10, "t": "Більшість [вчаться роками] і все одно [не можуть застосувати]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість вчать англійську роками і все одно мовчать. Ось 3 речі, які допомагають мені говорити вільно"}, {"n": 129, "c": 10, "t": "Більшість [регулярно ходять/роблять] і все одно [не бачать результату]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість ходять у зал і все одно не бачать результату. Ось 3 речі, які допомагають мені бачити прогрес щомісяця"}, {"n": 130, "c": 10, "t": "Більшість [шкідлива звичка] і все одно думають, що [ілюзія]. Ось [число] речі, які допомагають мені [результат]", "e": "Більшість лягають о 2 ночі і все одно думають, що висипаються. Ось 3 речі, які допомагають мені засинати до опівночі"}]};
+var T=[["Недомовка", "Ти кажеш, що є щось цікаве, але не кажеш одразу, що саме. Мозку некомфортно з незакритим питанням, тому людина дивиться далі, щоб дізнатися відповідь", "Для хука, коли хочеш, щоб відео додивилися хоча б до середини", "Замість «Хук має бути коротким» скажи «Я змінила одне слово в першій фразі, і перегляди виросли втричі». Яке слово? Людина вже не гортає"], ["Відкрита петля", "Починаєш історію і зупиняєшся на найцікавішому місці. Розв'язку даєш тільки в кінці відео", "Для сторітелінгу і довгих рілс, де важливо втримати до кінця", "«Я вже натиснула „видалити“ на цьому відео, але в останню секунду дещо побачила…» А що саме, кажеш лише наприкінці"], ["Злам шаблону", "Людина за день бачить сотні однакових рілс, тому мозок гортає їх на автоматі. Зроби щось несподіване: дивний перший кадр, фразу навпаки, різкий звук", "На першій секунді, коли твоя ніша забита однаковими відео", "Усі починають з «3 поради для рілс», а ти кажеш: «Перестань давати поради в рілс, вони вбивають твої продажі»"], ["Контраст", "Ставиш поруч два варіанти, і людина сама бачить різницю. Порівняння запам'ятовується краще, ніж пояснення", "Коли хочеш показати, що твій спосіб кращий, не хвалячи себе", "«Одна експертка пише сценарій 2 години. Інша 10 хвилин. Більше заявок у другої, і ось чому»"], ["Цифри замість «дуже»", "Слова «дуже ефективно», «круто працює» нікого не чіпляють. Цифра звучить як факт, і їй вірять", "У хуку, в кейсах і всюди, де хочеш, щоб тобі повірили", "Слабко: «Мій метод дуже ефективний». Сильно: «6 відео, один місяць і $7 500 без реклами»"], ["Соціальний доказ", "Людям спокійніше купувати те, що вже спрацювало в інших. Відгуки, кейси, скріни повідомлень", "У продажних рілс і сторіс, коли людина вже зацікавилась і сумнівається", "«Аліна після запуску написала мені одне речення, і я досі його перечитую» + скрін"], ["Авторитет", "Людина довіряє тому, хто має досвід. Покажи його цифрами, а не словами «я експерт». Тільки правдиві факти", "На початку відео, щоб людина зрозуміла, чому варто слухати саме тебе", "«Я розібрала понад 200 вірусних рілс у 10 різних нішах, і в усіх було одне спільне»"], ["Дефіцит", "Чого мало, те цінніше. Працює тільки тоді, коли обмеження справжнє, інакше втратиш довіру", "У продажний тиждень", "«У Ґрифіндорі 13 місць, і 9 уже зайняті»"], ["Терміновість", "Дефіцит це «мало місць», а терміновість це «мало часу». Людина отримує причину вирішити зараз, а не колись", "За 2–3 дні до кінця продажів", "«Запис закривається 30 листопада о 23:59, далі наступний потік лише навесні»"], ["Страх втрати", "Втратити боляче сильніше, ніж отримати таке саме. Покажи, що людина втрачає, поки нічого не змінює. Без залякування", "Коли людина каже «потім», «зараз не час»", "«Кожен тиждень без системи це клієнти, які дивляться твої рілс і йдуть до інших»"], ["Картинка майбутнього", "Допомагаєш людині уявити своє життя після результату. Коли вона це побачила, їй хочеться туди потрапити", "У кінці відео перед закликом і в продажних рілс", "«Уяви неділю, коли ти не сидиш над питанням „що знімати“, бо план на місяць уже готовий»"], ["До / Після", "Показуєш, як було і як стало. Це найзрозуміліший формат для мозку: одразу видно різницю", "Для кейсів, відгуків і своїх результатів", "До: рілс щодня і жодної заявки. Після: 56 повідомлень за місяць з 6 відео"], ["Посилення болю", "Спершу називаєш проблему, потім показуєш, до чого вона веде, і лише тоді даєш рішення. Без болю рішення не цінують", "В експертних рілс і продажних відео", "«Слабкий хук це не „трохи менше переглядів“. Це твій найкращий сценарій, який ніхто не побачив»"], ["«Це про мене»", "Описуєш ситуацію так точно, ніби підглядала за людиною. Вона впізнає себе і відчуває, що ти її розумієш", "У хуках і жиза-рілс", "«Ти відкриваєш CapCut, дивишся на порожню доріжку і 20 хвилин думаєш, з чого почати»"], ["Своя тусовка", "Звертаєшся до конкретної групи людей. Ті, хто себе впізнав, відчувають, що відео саме для них", "На початку відео, щоб відсіяти «не своїх» і втримати своїх", "«Якщо ти психологиня і ненавидиш знімати рілс, це відео для тебе»"], ["Назви явище", "Дай проблемі коротку смішну назву. Названу річ легше запам'ятати, а люди починають повторювати її за тобою", "Для рубрик і впізнаваності блогу", "«Я називаю це синдромом „ще трохи допиляю“: відео готове третій день, але ти його не викладаєш»"], ["Список з інтригою", "Оголошуєш кілька пунктів і попереджаєш, що найважливіший останній. Мозок хоче дочекатися кінця", "У рілс-списках «3 помилки», «5 кроків»", "«Є 3 помилки в хуках. Третю роблять навіть ті, у кого мільйонні перегляди»"], ["Новий кут", "Не обов'язково говорити щось нове. Достатньо подивитися на знайому тему з неочікуваного боку", "Коли тема заїжджена і про неї знімають усі", "Не «Як вести Instagram», а «Чому хороший контент іноді продає гірше за посередній»"], ["Несподіваний факт", "Кажеш щось, що звучить неправильно, і одразу пояснюєш, чому це правда", "У хуку, щоб зупинити палець", "«Довгі рілс іноді утримують краще за короткі. Зараз покажу, чому»"], ["«Я так і знала»", "Людям приємно, коли їхні здогадки підтверджуються. Ти кажеш те, що вони давно відчували, але боялися сказати", "Для довіри і коментарів «так-так, це правда»", "«Підозрюєш, що ідеальна картинка не гарантує переглядів? Ти маєш рацію, ось доказ»"], ["Рубрика", "Чим частіше людина бачить однаковий формат, тим швидше вона до тебе звикає і чекає на нього", "Для регулярного контенту і впізнаваності", "Щопонеділка «Урок 01, 02, 03…» в Блогвартсі з тим самим початком і музикою"], ["Якір ціни", "Перша названа сума впливає на те, як людина сприйме наступну. Якір має бути чесним", "Коли говориш про ціну в продажних рілс і на дзвінку", "«Стратегія з розпаковкою в мене коштує $550. Курс, де ти зробиш її сама під моїм наглядом, $333»"], ["Подача факту", "Той самий факт можна сказати так, що він лякає, або так, що він надихає. Обирай подачу під свою ціль", "У кейсах, відгуках і цінах", "«Тільки 11% купили» звучить слабко. «Кожна дев'ята людина, яка написала, купила курс за $1 250» звучить як результат"], ["Спершу дай", "Коли людина отримала від тебе щось корисне безкоштовно, їй хочеться віддячити: підпискою, повідомленням, покупкою", "Для лід-магнітів і кодових слів", "«Напиши КАПЕЛЮХ, і я надішлю тест, який за 3 хвилини покаже архетип твого бренду»"], ["Маленьке «так»", "Після маленької дії людині легше зробити наступну. Спершу коментар, потім повідомлення, потім покупка", "У закликах, коли аудиторія ще холодна", "«Напиши в коментарях „+“ і я скину шаблон» замість «Купуй курс»"], ["Одна дія", "Коли варіантів багато, людина не обирає жодного. Дай одну зрозумілу дію", "У кінці кожного рілс", "Замість «пишіть, ставте лайки, підписуйтесь, переходьте за посиланням»: «Напиши СНІТЧ, і перший урок твій»"], ["Спільний ворог", "Об'єднуєш себе і глядача проти спільної проблеми або хибної поради. Людина відчуває, що ви на одному боці", "Для довіри і коментарів", "«Мене дратує порада „просто викладай щодня“. Через неї тисячі експерток вигоріли і кинули блог»"], ["Нова роль", "Продаєш не інструмент, а те, ким людина стане. Люди купують нову версію себе", "У продажних рілс і описі тарифів", "Не «Ти отримаєш контент-план», а «Ти станеш тією, кому пишуть „а як до вас потрапити?“»"], ["Інші вже діють", "Людина бачить, що інші вже рухаються вперед, і не хоче залишитись позаду. Без штучного нагнітання", "У продажний тиждень", "«Поки ти думаєш, 9 дівчат уже в Ґрифіндорі і пишуть свої перші сценарії»"], ["Бо…", "Навіть просте прохання виконують частіше, коли є причина. Додавай «бо» до кожного заклику", "У середині відео і перед закликом", "«Додивись до кінця, бо в останньому пункті я покажу готовий шаблон»"], ["Але", "Спершу кажеш те, з чим людина погодиться, а потім ламаєш очікування. На слові «але» увага повертається", "Щоб утримати увагу в середині рілс", "«Ти можеш знімати чудові відео. Але це не означає, що вони будуть продавати»"], ["Відповідь до питання", "Відповідаєш на сумнів людини раніше, ніж вона його скаже. Так ти знімаєш заперечення ще до дзвінка", "У продажних рілс і FAQ-рілс", "«„Але в мене маленький блог“. У клієнтки з нашого кейсу теж був маленький, і нам вистачило 6 відео»"], ["Без ризику", "Зменшуєш страх помилитися: демо, перший урок безкоштовно, зрозумілі умови", "Коли людина хоче, але боїться витратити гроші", "«Не впевнена, що це твоє? Спершу пройди демо за тиждень, а $111 зарахуються в курс»"], ["Сторітелінг", "Історію мозок дивиться до кінця, а список фактів гортає. Схема: ситуація, проблема, боротьба, відкриття, результат", "Для особистих рілс і кейсів", "«Я виклала 30 відео, і жодне не стало вірусним. Тоді я помітила одну річ у перших секундах…»"], ["Текст на екрані", "Більшість дивиться рілс без звуку. Якщо на першому кадрі немає тексту, людина не знає, про що відео, і гортає далі", "На першій секунді кожного рілс", "Ти говориш, а на екрані великими літерами: «Чому блог не приносить клієнтів»"], ["Ефект «ти»", "Говори не про себе, а про глядача. Слово «ти» чіпляє сильніше за «я»", "У всьому тексті рілс", "Замість «Я використовую цю структуру»: «Ти можеш використати цю структуру вже в наступному рілс»"], ["Рух у першому кадрі", "Нерухома картинка на першій секунді програє. Кадр має рухатися: ти заходиш у кадр, щось кидаєш, повертаєшся до камери", "На першій секунді, особливо у форматі «говоряща голова»", "Перший кадр: ти різко закриваєш ноутбук і кажеш у камеру: «Все, я зрозуміла, чому мої рілс не продають»"], ["Кліффхенгер", "Закінчуєш відео на найцікавішому місці і обіцяєш продовження. Людина підписується, щоб не пропустити", "Для серій «частина 1, 2, 3» і уроків у Блогвартсі", "«І саме тоді клієнтка написала мені повідомлення, яке все змінило. Що там було, розповім у наступному уроці»"], ["Правило трьох", "Три пункти легко запам'ятати. Два звучать мало, п'ять людина вже не втримає в голові", "У рілс-порадах і списках", "«Хук, конфлікт, рішення. Все, сценарій готовий»"], ["Емоційні гойдалки", "Ведеш глядача від одного почуття до протилежного: від страху до полегшення, від провалу до перемоги. Так відео запам'ятовується", "Для сторітелінгу і кейсів", "«Спочатку я думала, що це провал. Через місяць саме це відео принесло нам найбільше клієнтів»"]];
+</script>
+<script src="app.js"></script>
+</body></html>
