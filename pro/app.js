@@ -163,3 +163,33 @@ $('#pfBtn').onclick=function(){
   setTimeout(go,700);
 };
 })();
+
+/* ---------- конструктор сторітелінгу ---------- */
+(function(){
+var $=function(s){return document.querySelector(s)};
+var f=$('#sf');if(!f)return;
+var KEY='mln_story_v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+var N=['Ти','Потреба','Дія','Пошук','Знахідка','Ціна','Повернення','Зміна'];
+var F=['hook'].concat(N.map(function(_,i){return 'h'+i})).concat(['cta']);
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lab(k){return k==='hook'?'Хук':k==='cta'?'Сенс і заклик':(+k.slice(1)+1)+'. '+N[+k.slice(1)]}
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},2200)}
+function copy(t,m){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(m)},function(){toast('Не вдалось скопіювати')})}
+F.forEach(function(k){var el=f.elements[k];if(S[k])el.value=S[k];el.addEventListener('input',function(){S[k]=el.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}build()})});
+function filled(){return F.filter(function(k){return (S[k]||'').trim()})}
+function build(){
+  $('#sout').innerHTML=F.map(function(k){var v=(S[k]||'').trim();return '<span class="lb">'+lab(k)+'</span>'+(v?e(v):'<span class="ph">'+e(f.elements[k].placeholder)+'</span>')}).join('\n');
+  var w=filled().map(function(k){return S[k]}).join(' ').split(/\s+/).filter(Boolean).length,sec=Math.round(w/2.5);
+  $('#swc').textContent=w+' слів';$('#sdur').textContent=w?('≈ '+sec+' сек. відео'+(sec>75?' · задовго, скороти':'')):'';
+}
+build();
+$('#sCopy').onclick=function(){var L=filled();if(!L.length){toast('Спершу заповни хоча б хук');return}copy(L.map(function(k){return S[k].trim()}).join('\n\n'),'Сценарій скопійовано ✦')};
+$('#sPrompt').onclick=function(){
+  var L=filled();
+  var p='Ти сценарист рілс. Допоможи зібрати сторітелінг-рілс до 60–75 секунд за колом Дена Хармона.\n\nМОЇ ЧЕРНЕТКИ\n'+(L.length?L.map(function(k){return lab(k)+': '+S[k].trim()}).join('\n'):'(порожньо, постав мені питання про мою історію по кожному кроку)')+
+  '\n\nКОЛО ХАРМОНА\n1. Ти: звичне життя\n2. Потреба: чого захотілось більшого\n3. Дія: крок у невідоме\n4. Пошук: важко, не виходить\n5. Знахідка: те, що шукала\n6. Ціна: чим довелось заплатити\n7. Повернення: назад до звичного, але з новим\n8. Зміна: хто я тепер\n\n'+
+  'ПРАВИЛА\n- Тільки текст, який я скажу вголос або дам голосом за кадром\n- Хук з найцікавішого моменту історії, без «привіт»\n- Живою розмовною мовою, від першої особи, з емоціями і конкретними деталями: вік, місто, цифри, відчуття в тілі\n- Порядок (кроки 1–2, 7–8) коротко, хаос (кроки 3–6) найдетальніше, бо саме там людина впізнає себе\n- Без пафосу і моралізаторства, в кінці одна думка-сенс і м\'який заклик\n- Якщо в чернетці чогось бракує, спершу постав мені уточнювальні питання\n\nДай 2 варіанти сценарію і 3 варіанти хука.';
+  copy(p,'Промпт скопійовано ✦');
+};
+$('#sClr').onclick=function(){F.forEach(function(k){delete S[k]});f.reset();try{localStorage.setItem(KEY,'{}')}catch(x){}build();toast('Очищено')};
+})();

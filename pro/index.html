@@ -241,10 +241,12 @@ details.tech .ex{font-family:"Playfair Display",serif;font-style:italic;color:va
 <a href="#s7"><span>07</span>Подача: 7 правил</a>
 <a href="#s8"><span>08</span>Банк ідей і готові сценарії</a>
 <a href="#builder"><span>✦</span>Конструктор сценарію</a>
+<a href="#story"><span>✦</span>Конструктор сторітелінгу</a>
 <a href="#s9"><span>09</span>Чекліст перед зйомкою</a>
 <a href="#s10"><span>10</span>Продажі і скрипти</a>
 <a href="#gift"><span>✦</span>Подарунок: Marketing OS</a>
 <a href="#final"><span>✦</span>Розбір твого блогу</a>
+<a href="#more"><span>✦</span>Що подивитися самостійно</a>
 </div></nav>
 
 <main>
@@ -418,6 +420,25 @@ details.tech .ex{font-family:"Playfair Display",serif;font-style:italic;color:va
 <div class="btns"><button class="b1" id="copyS">Скопіювати сценарій</button><button class="b2" id="copyP">Промпт для ШІ</button><button class="b3" id="clr">Очистити</button></div>
 </section>
 
+<section class="step" id="story">
+<div class="step-head"><div class="num">✦</div><h2>Сторітелінг: <em>коло Дена Хармона</em></h2></div>
+<p>Люди не вірять в ідеальний результат, вони вірять у шлях. Тому в сторітелінгу показуй не лише фінал, а й важку трансформацію, через яку довелося пройти. Такі відео дають найлояльнішу аудиторію, бо на тебе підписуються як на людину!</p>
+<div class="grid2"><div class="mini"><h4>Порядок</h4><p>Звичне і безпечне: кроки 1–2 і 7–8</p></div><div class="mini"><h4>Хаос</h4><p>Страшно, все змінюється: кроки 3–6</p></div></div>
+<div class="ladder"><div class="rung"><div class="n">1</div><div class="t"><b>Ти</b><span>Звичне життя: хто ти була на початку</span></div></div><div class="rung"><div class="n">2</div><div class="t"><b>Потреба</b><span>Чого захотілось більшого</span></div></div><div class="rung"><div class="n">3</div><div class="t"><b>Дія</b><span>Крок у невідоме</span></div></div><div class="rung"><div class="n">4</div><div class="t"><b>Пошук</b><span>Важко, не виходить</span></div></div><div class="rung"><div class="n">5</div><div class="t"><b>Знахідка</b><span>Те, що шукала</span></div></div><div class="rung"><div class="n">6</div><div class="t"><b>Ціна</b><span>Чим довелось заплатити</span></div></div><div class="rung"><div class="n">7</div><div class="t"><b>Повернення</b><span>Назад до звичного, але вже з новим</span></div></div><div class="rung"><div class="n">8</div><div class="t"><b>Зміна</b><span>Хто ти тепер</span></div></div></div>
+<p class="src">Приклади у полях конструктора взяті з реального сценарію сторітелінгу. Хук для такого відео: фото з дитинства і фраза «Це я. І я завжди була найвищою в класі, за це мене булили».</p>
+<form class="bld" id="sf" autocomplete="off" onsubmit="return false">
+<div class="grp">Хук</div>
+<div class="fld"><label>Перша фраза і кадр</label><p class="h">Почни з найцікавішого моменту або з фото, яке інтригує</p><input name="hook" placeholder="Фото з дитинства: «Це я. І я завжди була найвищою в класі, за це мене булили»"></div>
+<div class="grp">Коло з 8 кроків</div>
+<div class="fld"><label>1. Ти</label><p class="h">Звичне життя: хто ти була на початку</p><textarea name="h0" placeholder="У дитинстві я була дуже сором'язливою і ховалась за мамину спідницю"></textarea></div><div class="fld"><label>2. Потреба</label><p class="h">Чого захотілось більшого</p><textarea name="h1" placeholder="У 9 років я пішла в модельну школу і почала розкриватись"></textarea></div><div class="fld"><label>3. Дія</label><p class="h">Крок у невідоме</p><textarea name="h2" placeholder="Батьки вирішили переїхати з Житомира до Києва"></textarea></div><div class="fld"><label>4. Пошук</label><p class="h">Важко, не виходить</p><textarea name="h3" placeholder="Я купила навчання, і мене покликали виносити таблички на Fashion Week"></textarea></div><div class="fld"><label>5. Знахідка</label><p class="h">Те, що шукала</p><textarea name="h4" placeholder="У 15 я поєдную модельну роботу зі школою і стаю незалежною"></textarea></div><div class="fld"><label>6. Ціна</label><p class="h">Чим довелось заплатити</p><textarea name="h5" placeholder="У 16 мене кинули на гроші, і від страху я шукала, як заробити ще більше"></textarea></div><div class="fld"><label>7. Повернення</label><p class="h">Назад до звичного, але вже з новим</p><textarea name="h6" placeholder="Я відкрила власні курси дефіле і почала набирати учнів"></textarea></div><div class="fld"><label>8. Зміна</label><p class="h">Хто ти тепер</p><textarea name="h7" placeholder="Мені 17, я фінансово незалежна і вже 2 роки викладаю"></textarea></div>
+<div class="grp">Фінал</div>
+<div class="fld"><label>Сенс і заклик</label><p class="h">Яка думка залишиться з людиною і що їй зробити далі</p><input name="cta" placeholder="Якщо ти зараз на кроці «Пошук», напиши «ШЛЯХ», і я розповім, з чого почала я"></div>
+</form>
+<div class="out" id="sout"></div>
+<div class="meta"><span id="swc">0 слів</span><span id="sdur"></span></div>
+<div class="btns"><button class="b1" id="sCopy">Скопіювати сценарій</button><button class="b2" id="sPrompt">Промпт для ШІ</button><button class="b3" id="sClr">Очистити</button></div>
+</section>
+
 <section class="step" id="s9">
 <div class="step-head"><div class="num">9</div><h2>Чекліст <em>перед зйомкою</em></h2></div>
 <div class="card ck" id="ck"><label><input type="checkbox" id="ck0"><span>Я знаю, на якій сходинці Ханта моя людина, і відео веде її на наступну</span></label><label><input type="checkbox" id="ck1"><span>У відео є ситуативка, в якій людина впізнає себе</span></label><label><input type="checkbox" id="ck2"><span>Перша фраза звучить одразу, без «привіт» і «сьогодні розкажу»</span></label><label><input type="checkbox" id="ck3"><span>Історія має ту саму емоцію, що й ситуативка: сором до сорому, страх до страху</span></label><label><input type="checkbox" id="ck4"><span>Є міст «а тепер ти», і перехід звучить природно</span></label><label><input type="checkbox" id="ck5"><span>Є інсайт, який хочеться переслати подрузі</span></label><label><input type="checkbox" id="ck6"><span>Кожне складне слово пояснене простими словами</span></label><label><input type="checkbox" id="ck7"><span>Факти й цифри я перевірила за джерелами</span></label><label><input type="checkbox" id="ck8"><span>У кінці я прошу тільки про одну дію</span></label><label><input type="checkbox" id="ck9"><span>Я прочитала текст уголос, і він звучить як я</span></label><label><input type="checkbox" id="ck10"><span>Перша секунда працює в трьох шарах: кадр, текст і фраза</span></label><label><input type="checkbox" id="ck11"><span>Я говорю з енергією ×2, і кінець кожної фрази звучить чітко</span></label><label><input type="checkbox" id="ck12"><span>Звук чистий, а музика не перебиває голос</span></label></div>
@@ -458,6 +479,20 @@ details.tech .ex{font-family:"Playfair Display",serif;font-style:italic;color:va
 </div>
 <a class="pill gold" href="https://ig.me/m/aleneasolovejko" target="_blank" rel="noopener">Написати «КОНСУЛЬТАЦІЯ» в директ</a>
 <p style="font-size:15px;margin-top:22px;opacity:.85">А якщо хочеш спочатку побачити, як я працюю, приходь на мій безкоштовний <a href="../" style="color:var(--gold-l)">майстер-клас наживо</a></p>
+</div></section>
+<section id="more" style="padding:56px 0 20px"><div class="wrap">
+<span class="eye" style="display:block;text-align:center">Що подивитися самостійно</span>
+<h2 style="text-align:center;font-size:clamp(28px,6.5vw,40px);margin-bottom:22px">Ще більше <em>від мене</em></h2>
+<a class="card wine" href="https://aleneasolovejko.github.io/blogvarts.github.io/" target="_blank" rel="noopener" style="display:block;text-decoration:none;padding:26px 22px">
+<span class="label">Школа блогінгу</span><h3 style="font-size:30px;margin:0 0 10px">Блогвартс</h3>
+<p style="margin:0 0 14px">Моє навчання, де блог починає продавати: від розпаковки і стратегії до сценаріїв, зйомки і перших продажів. Тут ти отримала інструменти, а в Блогвартсі ми разом вибудовуємо з них твою систему, з живими зустрічами і зворотним зв'язком. Зазирни, як там усе влаштовано!</p>
+<span class="pill gold" style="display:inline-block">Подивитись Блогвартс →</span></a>
+<div class="grid2">
+<a class="mini" href="../" style="text-decoration:none;color:inherit"><h4>Безкоштовний майстер-клас</h4><p>Як блог приносить клієнтів навіть без великої аудиторії, наживо</p></a>
+<a class="mini" href="../test/" style="text-decoration:none;color:inherit"><h4>Тест «Де твоя стеля доходу?»</h4><p>2 хвилини, і ти побачиш, що зараз тримає твій дохід</p></a>
+<a class="mini" href="../stattya/" style="text-decoration:none;color:inherit"><h4>Стаття про формати рілс</h4><p>Який формат принесе не тільки перегляди, а й гроші</p></a>
+<a class="mini" href="https://instagram.com/aleneasolovejko" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><h4>Мій Instagram</h4><p>Щодня розбираю, як блог перетворюється на продажі</p></a>
+</div>
 </div></section>
 <footer>© Alena Solovejko · <a href="https://instagram.com/aleneasolovejko">@aleneasolovejko</a></footer>
 <div class="toast" id="toast"></div>
