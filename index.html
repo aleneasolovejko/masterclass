@@ -452,6 +452,18 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 .sig-about{position:static;display:block;margin:-6px 0 -18px;transform:rotate(-5deg) scaleX(1.3);transform-origin:center;font-size:clamp(62px,8vw,110px)}
 .sig-cta{position:static;display:block;margin:0 auto 34px;transform:rotate(-5deg) scaleX(1.3);transform-origin:center;font-size:clamp(70px,10vw,140px)}
 @media(max-width:700px){.sig-prog{top:18px;right:2%}.sig-who{top:6px;right:3%;font-size:58px}.sig-about{font-size:54px}}
+.req{font-style:normal;color:var(--wine)}
+.mc .lbl{display:block;font:400 15px var(--sans);color:var(--ink);margin-bottom:4px}
+.mc .hint{font:300 14px/1.5 var(--sans);color:#7a6a5c;margin:0 0 10px}
+.mc .chips{display:flex;flex-wrap:wrap;gap:8px}
+.mc .chips button{border:1px solid var(--gold);background:#fffdf9;border-radius:999px;padding:9px 16px;font:300 15px var(--sans);color:var(--ink);cursor:pointer;transition:.15s}
+.mc .chips button.sel{background:var(--wine);border-color:var(--wine);color:#fff}
+.mc .other{display:none;margin-top:10px}
+.mc.show-other .other{display:block}
+.mc .msg{display:none;color:#b3263a;font-size:13px;margin-top:6px}
+.mc.bad .msg{display:block}
+.mc.bad .chips button:not(.sel){border-color:#b3263a}
+.mc{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -860,13 +872,13 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
         <form class="fields" id="form" novalidate>
 
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off">
-          <div class="f"><label for="f-name">Ім'я</label><input id="f-name" name="name" required autocomplete="given-name" placeholder="Як до тебе звертатися?"></div>
-          <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="Сюди прийде квиток"></div>
-          <div class="f"><label for="f-phone">Телефон (Telegram / Viber)</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+380"></div>
-          <div class="f"><label for="f-insta">Instagram</label><input id="f-insta" name="instagram" placeholder="@твій_нік"></div>
-          <div class="f full"><label for="f-niche">Чим ти займаєшся?</label><input id="f-niche" name="niche" required placeholder="Наприклад: SMM-спеціаліст чи дизайнер"></div>
+          <div class="f"><label for="f-name">Ім'я <i class="req">*</i></label><input id="f-name" name="name" required autocomplete="given-name" placeholder="Як до тебе звертатися?"></div>
+          <div class="f"><label for="f-email">Email <i class="req">*</i></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="Сюди прийде квиток"></div>
+          <div class="f"><label for="f-phone">Телефон (Telegram / Viber) <i class="req">*</i></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+380"></div>
+          <div class="f"><label for="f-insta">Instagram <i class="req">*</i></label><input id="f-insta" name="instagram" required placeholder="@твій_нік"></div>
+          <div class="f full mc" data-group="niche"><span class="lbl">Чим ти займаєшся? <i class="req">*</i></span><p class="hint">Можна обрати кілька</p><div class="chips multi"><button type="button">SMM</button><button type="button">Контент і рілс</button><button type="button">Дизайн</button><button type="button">Таргет</button><button type="button">Експерт, свої послуги</button><button type="button">Тільки хочу почати блог</button><button type="button" data-other>Інше</button></div><input class="other" placeholder="Напиши свій варіант" aria-label="Свій варіант"><span class="msg">Обери хоча б один варіант</span></div>
           <div class="q-title">Одне питання <em>про тебе</em></div>
-          <div class="f full"><label for="f-q">Що ти хочеш отримати від майстер-класу?</label><p class="q-hint">Розкажи, як ти зараз заробляєш, до чого хочеш прийти і що тобі заважає. На які питання хочеш почути відповідь на ефірі?</p><textarea id="f-q" name="q_expect" required rows="6" placeholder="Наприклад: веду 6 клієнтів по $300 і не маю часу на свій блог. Хочу запустити своє навчання, але не розумію, що саме продавати і як блог може приносити заявки, коли в мене мало підписників"></textarea></div>
+          <div class="f full mc" data-group="want"><span class="lbl">Що ти хочеш отримати від майстер-класу? <i class="req">*</i></span><p class="hint">Можна обрати кілька</p><div class="chips multi"><button type="button">Запустити свій продукт</button><button type="button">Заробляти більше без нових клієнтів</button><button type="button">Щоб блог приводив клієнтів</button><button type="button">Підняти ціни</button><button type="button">Почати вести блог</button><button type="button" data-other>Інше</button></div><input class="other" placeholder="Напиши свій варіант" aria-label="Свій варіант"><span class="msg">Обери хоча б один варіант</span></div><div class="f full mc" data-group="stop"><span class="lbl">Що тобі зараз заважає? <i class="req">*</i></span><p class="hint">Можна обрати кілька</p><div class="chips multi"><button type="button">Немає часу</button><button type="button">Не знаю, що продати</button><button type="button">Страшно підняти ціну</button><button type="button">Мало підписників</button><button type="button">Не знаю, з чого почати</button><button type="button" data-other>Інше</button></div><input class="other" placeholder="Напиши свій варіант" aria-label="Свій варіант"><span class="msg">Обери хоча б один варіант</span></div>
           <p class="consent">Натискаючи кнопку, ти погоджуєшся отримувати від мене листи й повідомлення про майстер-клас. Твої дані я нікому не передаю, а відписатися можна будь-коли.</p>
           <div class="send"><button class="pill fill" type="submit" id="submit">Надіслати анкету <span class="ar">→</span></button><span class="error" id="error">Щось пішло не так. Спробуй ще раз або напиши мені в Instagram!</span></div>
         </form>
@@ -986,6 +998,28 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
   $('#back').addEventListener('click', e => { e.preventDefault(); document.body.classList.remove('reg'); history.pushState(null,'',location.pathname+location.search); });
   window.addEventListener('popstate', () => document.body.classList.toggle('reg', location.hash==='#register'));
   if (location.hash==='#register') openReg();
+
+document.querySelectorAll('.mc .chips').forEach(c=>c.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  b.classList.toggle('sel');
+  const g=c.closest('.mc'), o=g.querySelector('.other');
+  if(b.hasAttribute('data-other')){ g.classList.toggle('show-other', b.classList.contains('sel')); if(b.classList.contains('sel')) o.focus(); }
+  g.classList.remove('bad');
+}));
+document.querySelectorAll('.mc .other').forEach(o=>o.addEventListener('input',()=>o.closest('.mc').classList.remove('bad')));
+function mcVal(name){
+  const g=document.querySelector('.mc[data-group="'+name+'"]'); if(!g) return {ok:true,v:''};
+  const sel=[...g.querySelectorAll('.chips button.sel')];
+  const vals=sel.filter(b=>!b.hasAttribute('data-other')).map(b=>b.textContent);
+  const other=sel.some(b=>b.hasAttribute('data-other')), ot=g.querySelector('.other').value.trim();
+  let msg='';
+  if(!sel.length) msg='Обери хоча б один варіант';
+  else if(other && !ot) msg='Напиши свій варіант';
+  if(other && ot) vals.push(ot);
+  g.querySelector('.msg').textContent=msg; g.classList.toggle('bad',!!msg);
+  return {ok:!msg, v:vals.join(', '), el:g};
+}
+
   const form = $('#form');
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -996,8 +1030,11 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
       f.parentNode.classList.toggle('bad', bad);
       if (bad && ok){ ok = false; f.focus(); }
     });
+    const niche=mcVal('niche'), want=mcVal('want'), stop=mcVal('stop');
+    [niche,want,stop].forEach(m=>{ if(!m.ok && ok){ ok=false; m.el.scrollIntoView({behavior:'smooth',block:'center'}); } else if(!m.ok) ok=false; });
     if (!ok || form.company.value) return;
     const data = Object.fromEntries(new FormData(form).entries());
+    data.niche = niche.v; data.q_expect = 'Хоче: '+want.v+' · Заважає: '+stop.v;
     delete data.company; data.page = location.href;
     const btn = $('#submit'); btn.disabled = true; btn.firstChild.textContent = 'Надсилаю… ';
     try {
