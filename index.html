@@ -464,6 +464,14 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
 .mc.bad .msg{display:block}
 .mc.bad .chips button:not(.sel){border-color:#b3263a}
 .mc{margin-bottom:14px}
+
+.about-photos{display:flex;gap:14px;justify-content:center;margin:26px auto 30px;max-width:760px}
+.about-photos figure{margin:0;flex:1;max-width:240px;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:1px solid rgba(214,180,120,.55);box-shadow:0 24px 50px -26px rgba(0,0,0,.7)}
+.about-photos figure:nth-child(1){transform:rotate(-3deg) translateY(8px)}.about-photos figure:nth-child(3){transform:rotate(3deg) translateY(8px)}
+.about-photos img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+@media(max-width:640px){.about-photos{gap:8px;margin:22px -4px 26px}.about-photos figure{border-radius:16px}}
+.cta-photo{width:200px;height:250px;margin:6px auto 22px;border-radius:120px 120px 26px 26px;overflow:hidden;border:2px solid rgba(214,180,120,.7);box-shadow:0 0 0 6px rgba(214,180,120,.12),0 30px 60px -30px rgba(0,0,0,.8)}
+.cta-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 </style>
 </head>
 <body>
@@ -579,6 +587,11 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
       <h2><span class="first">Привіт,</span> <em>я Алена!</em></h2>
       <p class="about-line">Вже 5+ років мій контент приносить клієнтам заявки і гроші. На майстер-класі я поділюся, як я це роблю!</p>
       <div class="about-video"><video src="video/pro-mene.mp4" poster="video/pro-mene.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="about-photos" aria-label="Мої фото">
+        <figure><img src="img/photos/alena-1.jpg" alt="Алена з тортом" loading="lazy"></figure>
+        <figure><img src="img/photos/alena-2.jpg" alt="Алена в чорній сукні" loading="lazy"></figure>
+        <figure><img src="img/photos/alena-3.jpg" alt="Алена зі свічками" loading="lazy"></figure>
+      </div>
       <a class="pill fill" href="#register">Забрати моє безкоштовне місце <span class="ar">→</span></a><span class="sig sig-about" aria-hidden="true">with love, Alena</span><i class="chev"></i>
     </div>
   </section>
@@ -851,6 +864,7 @@ h2.rv.in{clip-path:inset(0 0 -20% 0)}
     <div class="wrap">
       <span class="sig sig-cta" aria-hidden="true">see you live</span>
       <span class="eye rv"><span data-date>19 грудня</span> · наживо</span>
+      <div class="cta-photo rv"><img src="img/photos/alena-cta.jpg" alt="Алена" loading="lazy"></div>
       <h2 class="rv"><span class="first">Забронюй</span> <em>місце</em></h2>
       <div class="ptimer" data-deadline><b data-b="m">10</b><span>:</span><b data-b="s">00</b></div>
       <small style="display:block;text-align:center;opacity:.7;margin:-10px 0 18px;font-size:14px;letter-spacing:.04em">хвилин · секунд, поки діє подарунок</small>
