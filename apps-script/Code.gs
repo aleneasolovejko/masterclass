@@ -73,6 +73,21 @@ function doPost(e) {
       t.appendRow([new Date(), d.q1 || '', d.q2 || '', d.q3 || '', d.q4 || '', d.q5 || '', d.result || '', '']);
       return json_({ ok: true });
     }
+    if (d.type === 'services') {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let t = ss.getSheetByName('Заявки на послуги');
+      if (!t) {
+        t = ss.insertSheet('Заявки на послуги');
+        t.appendRow(['Дата', "Ім'я", 'Instagram / Telegram', 'Email', 'Що цікавить', 'Задача', 'Статус', 'Нотатки', 'Сторінка']);
+        t.setFrozenRows(1);
+        t.getRange(1, 1, 1, 9).setFontWeight('bold');
+        const rule = SpreadsheetApp.newDataValidation()
+          .requireValueInList(['Нова заявка', 'Написала', 'Дзвінок', 'Пропозиція', 'Оплатив', 'Відмова'], true).build();
+        t.getRange(2, 7, 1000, 1).setDataValidation(rule);
+      }
+      t.appendRow([new Date(), d.name || '', d.contact || '', d.email || '', d.want || '', d.task || '', 'Нова заявка', '', d.page || '']);
+      return json_({ ok: true });
+    }
     if (d.type === 'platform' || d.type === 'platform_visit') {
       return json_(platform_(d));
     }
