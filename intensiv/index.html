@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інтенсив · Перші продажі з блогу за 7 днів · Alena Solovejko</title>
+<meta name="description" content="Інтенсив Alena Solovejko: за 7 днів створюємо твій продукт, упаковуємо профіль, тестуємо продаючі рілс і запускаємо найкращий у рекламу">
+<script>
+/* ============ НАЛАШТУВАННЯ: міняй тільки тут ============ */
+const CONFIG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycby4l4lFb8Kx6nAaI1gtL_7wlZMt9aUH4E2l4_PI6FtZC1uxc6t5I9H2OXniGjUb-VCA/exec",
+  START_LABEL: "Старт найближчої групи: 20 грудня",
+  SEATS_LABEL: "Залишилось 5 місць",
+  DIRECT: "https://ig.me/m/aleneasolovejko",
+  INSTAGRAM: "https://instagram.com/aleneasolovejko"
+};
+</script>
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#fbf9f6;--tint:#f1ece6;--ink:#21161a;--soft:#6f6266;--line:#e3dbd2;--wine:#5b1521;--gold:#b48c4c;
+ --serif:"Playfair Display",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--col:max(22px,calc((100vw - 1160px)/2))}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:300 17px/1.65 var(--sans);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--wine)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px;position:relative}
+.small{font-size:14px;color:var(--soft);line-height:1.5}
+.grid-lines{position:fixed;inset:0;pointer-events:none;z-index:0}
+.grid-lines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.7}
+.grid-lines i:nth-child(1){left:calc(var(--col) + 120px)}.grid-lines i:nth-child(2){left:calc(var(--col) + 460px)}
+@media (max-width:860px){.grid-lines{display:none}}
+main,header,footer{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--serif);font-size:18px;padding:13px 30px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:.25s;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.fill{background:var(--wine);border-color:var(--wine);color:#fbf4ee}
+.pill.fill:hover{background:var(--ink);border-color:var(--ink)}
+.tag{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);border-radius:999px;padding:5px 16px;color:var(--wine)}
+.top{position:sticky;top:0;z-index:30;background:rgba(251,249,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font-family:var(--serif);font-size:21px;white-space:nowrap}
+.top .pill{font-size:16px;padding:9px 20px}
+/* hero */
+.hero{padding:56px 0 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,78px);margin:22px 0 20px}
+.hero h1 em{display:block}
+.hero p.lead{font-size:20px;max-width:520px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 30px;font-size:15px}
+.meta span{display:flex;align-items:center;gap:8px}
+.meta span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.meta .hot{color:var(--wine);font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.photo{border-radius:220px 220px 14px 14px;overflow:hidden;background:var(--tint)}
+.photo img{display:block;width:100%;height:auto}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding-top:34px}.photo{max-width:420px;margin:0 auto}.hero p.lead{font-size:18px}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:26px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:italic 400 40px/1.1 var(--serif);color:var(--wine);white-space:nowrap}
+.stats span{font-size:14.5px;color:var(--soft);line-height:1.45;display:block;margin-top:6px}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats b{font-size:30px}}
+/* sections */
+section{padding:84px 0 0}
+.sec-h{max-width:720px;margin-bottom:38px}
+.sec-h h2{font-size:clamp(34px,4.6vw,54px);margin:16px 0 14px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:120px 340px 1fr;gap:0;border-bottom:1px solid var(--line);padding:28px 0}
+.row .n{font:italic 400 30px var(--serif);color:var(--gold)}
+.row h3{font-size:27px;padding-right:24px}
+.row p{color:var(--soft)}
+.row p b{font-weight:400;color:var(--ink)}
+@media (max-width:860px){.row{grid-template-columns:56px 1fr;padding:22px 0}.row .n{font-size:24px}.row p{grid-column:2;margin-top:8px}.row h3{font-size:23px}}
+.how{margin-top:28px;background:var(--tint);border-radius:14px;padding:22px 26px;display:flex;gap:14px 34px;flex-wrap:wrap;font-size:16px}
+.how span:before{content:"✦ ";color:var(--gold)}
+/* plans */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:34px 30px;background:#fffdf9;display:flex;flex-direction:column}
+.plan.best{border:1.5px solid var(--gold);box-shadow:0 18px 50px -28px rgba(91,21,33,.45);position:relative}
+.plan.best:before{content:"Вигідніше";position:absolute;top:-14px;left:30px;background:var(--wine);color:#fbf4ee;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:999px}
+.plan h3{font-size:34px}
+.plan .sub{color:var(--soft);margin:6px 0 20px}
+.plan ul{list-style:none;flex:1}
+.plan li{padding:11px 0 11px 28px;border-top:1px solid var(--line);position:relative}
+.plan li:before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+.plan li b{font-weight:400}
+.plan .gift{margin-top:16px;background:var(--tint);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.plan .gift em{font-size:18px}
+.plan .pill{margin-top:24px;align-self:flex-start}
+.note{margin-top:18px}
+@media (max-width:860px){.plans{grid-template-columns:1fr}.plan{padding:28px 22px}}
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.who div{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.who h3{font-size:22px;margin-bottom:8px}
+.who p{color:var(--soft);font-size:16px}
+@media (max-width:860px){.who{grid-template-columns:1fr}}
+/* form */
+.book{margin:84px 0 0;background:var(--wine);color:#fbf4ee;border-radius:22px;padding:56px 48px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.book h2{font-size:clamp(34px,4.4vw,52px)}
+.book h2 em{color:#e9cf9c}
+.book .lead{margin-top:16px;opacity:.85}
+.book .meta{color:#fbf4ee}
+.book .meta span:before{background:#e9cf9c}
+form{display:grid;gap:14px}
+label{font-size:14px;opacity:.85}
+input,textarea{width:100%;font:300 17px var(--sans);padding:14px 16px;border-radius:12px;border:1px solid rgba(251,244,238,.35);background:rgba(251,244,238,.08);color:#fbf4ee;outline:none}
+input::placeholder,textarea::placeholder{color:rgba(251,244,238,.5)}
+input:focus,textarea:focus{border-color:#e9cf9c}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:300 16px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid rgba(251,244,238,.45);background:transparent;color:#fbf4ee;cursor:pointer}
+.chips button.on{background:#e9cf9c;border-color:#e9cf9c;color:var(--ink)}
+form .pill{background:#e9cf9c;border-color:#e9cf9c;color:var(--ink);font-size:19px;padding:15px 30px;margin-top:6px}
+form .pill:hover{background:#fbf4ee;border-color:#fbf4ee}
+.err{color:#ffd2c8;font-size:14px;min-height:20px}
+.done{display:none;text-align:left}
+.book.sent form{display:none}.book.sent .done{display:block}
+.done h3{font-size:36px;margin-bottom:12px}
+.done .pill{margin-top:20px;background:#e9cf9c;border-color:#e9cf9c;color:var(--ink)}
+@media (max-width:860px){.book{grid-template-columns:1fr;padding:36px 22px;gap:28px;border-radius:18px;margin-left:-6px;margin-right:-6px}}
+footer{padding:60px 0 46px;text-align:center}
+footer .logo{font-size:24px}
+</style>
+</head>
+<body>
+<div class="grid-lines"><i></i><i></i></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#">Alena <em>Solovejko</em></a>
+  <a class="pill fill" href="#book">Забронювати місце</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="tag">Інтенсив · 7 днів наживо</span>
+      <h1>Перші <em>продажі з блогу</em> за 7 днів</h1>
+      <p class="lead">За тиждень разом створимо твій продукт, упакуємо профіль і запустимо рілс, які приводять заявки</p>
+      <div class="meta"><span id="startL"></span><span>Група до 15 людей</span><span class="hot" id="seatsL"></span></div>
+      <div class="btns"><a class="pill fill" href="#book">Забронювати місце</a><a class="pill" href="#program">Що буде на інтенсиві</a></div>
+    </div>
+    <div class="photo"><img src="alena.jpg" alt="Alena Solovejko"></div>
+  </div>
+
+  <div class="stats">
+    <div><b>8 млн+</b><span>переглядів набрали рілс, які я зробила для клієнтів</span></div>
+    <div><b>200 000+</b><span>переходів у профіль з моїх рілс</span></div>
+    <div><b>$7 500</b><span>приніс один із запусків за 4 тижні</span></div>
+    <div><b>5+ років</b><span>у SMM і маркетингу</span></div>
+  </div>
+
+  <section id="program">
+    <div class="sec-h">
+      <span class="tag">Програма</span>
+      <h2>Що з тобою буде <em>за 7 днів</em></h2>
+      <p class="small">Кроком за кроком, навіть якщо ти ніколи не продавала через блог</p>
+    </div>
+    <div class="rows">
+      <div class="row"><span class="n">01</span><h3>Створюємо твій продукт</h3><p>Розбираємо, що ти вмієш і кому це потрібно. Ти виходиш з <b>готовим продуктом і ціною</b>, який можна продавати вже зараз</p></div>
+      <div class="row"><span class="n">02</span><h3>Упаковуємо профіль</h3><p>Шапка, аватар, закріплені пости й актуальні. Людина заходить з рілс і <b>одразу розуміє, що ти продаєш і як купити</b></p></div>
+      <div class="row"><span class="n">03</span><h3>Створюємо офери</h3><p>Пишемо конкретні пропозиції під кожен продаючий рілс, <b>щоб людина хотіла написати тобі</b> одразу після перегляду</p></div>
+      <div class="row"><span class="n">04</span><h3>Пишемо сценарії, які стають віральними</h3><p>За моєю методологією <b>«воронка в одному відео»</b>: один рілс веде людину від «о, це про мене» до «хочу купити»</p></div>
+      <div class="row"><span class="n">05</span><h3>Тестуємо 3 види продаючих рілс</h3><p>Ти знімаєш і публікуєш три різні рілс, а ми разом дивимось цифри і <b>знаходимо той, що спрацював найкраще</b></p></div>
+      <div class="row"><span class="n">06</span><h3>Запускаємо найкращий у рекламу</h3><p>Рілс, який показав найкращий результат, запускаємо в таргетовану рекламу, <b>і він приводить тобі заявки</b></p></div>
+    </div>
+    <div class="how"><span>Дзвінки наживо зі мною</span><span>Чат підтримки щодня</span><span>Я перевіряю кожен твій сценарій</span></div>
+  </section>
+
+  <section id="plans">
+    <div class="sec-h">
+      <span class="tag">Формат участі</span>
+      <h2>Обери <em>свій формат</em></h2>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>1 тиждень</h3>
+        <p class="sub">Інтенсив «Перші продажі з блогу»</p>
+        <ul>
+          <li>Твій продукт і ціна</li>
+          <li>Упаковка профілю</li>
+          <li>Офери під продаючі рілс</li>
+          <li>Сценарії за методологією «воронка в одному відео»</li>
+          <li>Тест 3 видів продаючих рілс</li>
+          <li>Запуск найкращого рілс у таргет</li>
+        </ul>
+        <a class="pill" href="#book" data-plan="1 тиждень">Хочу 1 тиждень</a>
+      </div>
+      <div class="plan best">
+        <h3>2 тижні</h3>
+        <p class="sub">Все з першого тижня + тиждень по рілс і органічному просуванню</p>
+        <ul>
+          <li><b>Все, що входить у перший тиждень</b></li>
+          <li>Тестуємо більше різних варіантів рілс</li>
+          <li>Знаходимо формат, який працює саме в тебе</li>
+          <li>Мої фішки по рілс і органічному просуванню, щоб блог ріс без реклами</li>
+        </ul>
+        <div class="gift"><em>Подарунок:</em> місяць у моєму закритому клубі безкоштовно</div>
+        <a class="pill fill" href="#book" data-plan="2 тижні">Хочу 2 тижні</a>
+      </div>
+    </div>
+    <p class="small note">Вартість і деталі напишу тобі в директ після бронювання</p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="tag">Для кого</span><h2>Цей інтенсив <em>для тебе</em>, якщо</h2></div>
+    <div class="who">
+      <div><h3>Блог є, а продажів немає</h3><p>Ти знімаєш, викладаєш, а в директ ніхто не пише</p></div>
+      <div><h3>Ти не знаєш, що продавати</h3><p>Є знання й досвід, але немає зрозумілого продукту</p></div>
+      <div><h3>Хочеш заробляти з блогу</h3><p>І готова тиждень працювати разом зі мною, щоб побачити перші заявки</p></div>
+    </div>
+  </section>
+
+  <div class="book" id="book">
+    <div>
+      <h2>Забронюй <em>своє місце</em></h2>
+      <p class="lead">Заповни коротку анкету, і я напишу тобі в директ з програмою і вартістю</p>
+      <div class="meta"><span id="startL2"></span><span id="seatsL2"></span></div>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <div><label>Як тебе звати</label><input name="name" placeholder="Ім'я" autocomplete="given-name"></div>
+        <div><label>Твій Instagram</label><input name="insta" placeholder="@нікнейм"></div>
+        <div><label>Телефон або Telegram</label><input name="phone" placeholder="+380… або @telegram"></div>
+        <div><label>Формат</label><div class="chips" id="plan"><button type="button" class="on">1 тиждень</button><button type="button">2 тижні</button><button type="button">Ще не знаю</button></div></div>
+        <div><label>Чим ти займаєшся?</label><textarea name="niche" rows="2" placeholder="Наприклад: SMM-спеціаліст, хочу продавати консультації"></textarea></div>
+        <div class="err" id="err"></div>
+        <button class="pill" type="submit" id="go">Забронювати місце</button>
+        <p class="small" style="color:rgba(251,244,238,.65)">Бронювання ні до чого не зобовʼязує</p>
+      </form>
+      <div class="done">
+        <h3>Місце заброньоване!</h3>
+        <p>Я напишу тобі в директ найближчим часом. Хочеш швидше? Напиши мені першою слово «ХОЧУ», і я одразу скину програму</p>
+        <a class="pill" id="dm" target="_blank" rel="noopener">Написати «ХОЧУ» в директ</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="logo">Alena <em>Solovejko</em></div><p class="small" style="margin-top:8px"><a id="ig" target="_blank" rel="noopener">@aleneasolovejko</a></p></footer>
+
+<script>
+/* не лишати слова з 1–3 літер в кінці рядка */
+(function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;n.nodeValue=n.nodeValue.replace(/(?<=^|[\s«(])([А-ЯҐЄІЇа-яґєіїA-Za-z0-9$+]{1,3}) /g,'$1\u00a0')}})();
+const $=s=>document.querySelector(s);
+['startL','startL2'].forEach(i=>$('#'+i).textContent=CONFIG.START_LABEL);
+['seatsL','seatsL2'].forEach(i=>$('#'+i).textContent=CONFIG.SEATS_LABEL);
+$('#dm').href=CONFIG.DIRECT;$('#ig').href=CONFIG.INSTAGRAM;
+let plan='1 тиждень';
+const chips=[...document.querySelectorAll('#plan button')];
+const pick=t=>{plan=t;chips.forEach(b=>b.classList.toggle('on',b.textContent===t))};
+chips.forEach(b=>b.onclick=()=>pick(b.textContent));
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.plan)));
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;const v=n=>f[n].value.trim();
+  if(!v('name')||!v('insta')){$('#err').textContent='Напиши, будь ласка, імʼя та Instagram';return}
+  $('#err').textContent='';const b=$('#go');b.disabled=true;b.textContent='Надсилаю…';
+  const d={type:'services',name:v('name'),contact:v('insta')+' · '+v('phone'),email:'',want:'Інтенсив: '+plan,task:v('niche'),page:location.href};
+  try{await fetch(CONFIG.SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})}catch(_){}
+  $('#book').classList.add('sent');$('#book').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
