@@ -279,7 +279,8 @@ $('#f').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;const v=n=>f[n].value.trim();
   if(!v('name')||!/^\S+@\S+\.\S+$/.test(v('email'))||!v('insta')){$('#err').textContent='Напиши, будь ласка, імʼя, email та Instagram';return}
   $('#err').textContent='';const b=$('#go');b.disabled=true;b.textContent='Надсилаю…';
-  const d={name:v('name'),email:v('email'),phone:v('phone'),instagram:v('insta'),niche:v('niche'),q_expect:'Інтенсив: '+plan,page:location.href};
+  const src=new URLSearchParams(location.search).get('from')||'сайт';
+  const d={type:'intensive',name:v('name'),email:v('email'),phone:v('phone'),instagram:v('insta'),niche:v('niche'),plan:plan,source:src,q_expect:'Інтенсив: '+plan,page:location.href};
   try{await fetch(CONFIG.SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})}catch(_){}
   $('#book').classList.add('sent');$('#book').scrollIntoView({behavior:'smooth',block:'center'});
 });

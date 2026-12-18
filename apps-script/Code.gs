@@ -73,6 +73,23 @@ function doPost(e) {
       t.appendRow([new Date(), d.q1 || '', d.q2 || '', d.q3 || '', d.q4 || '', d.q5 || '', d.result || '', '']);
       return json_({ ok: true });
     }
+    if (d.type === 'intensive') {
+      // анкети з сайту інтенсиву: окрема вкладка «Інтенсив», без листів про майстер-клас
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let t = ss.getSheetByName('Інтенсив');
+      if (!t) {
+        t = ss.insertSheet('Інтенсив');
+        t.appendRow(['Дата', "Ім'я", 'Email', 'Телефон', 'Instagram', 'Чим займається', 'Формат', 'Джерело', 'Статус', 'Нотатки', 'Сторінка']);
+        t.setFrozenRows(1);
+        t.getRange(1, 1, 1, 11).setFontWeight('bold');
+        const rule = SpreadsheetApp.newDataValidation()
+          .requireValueInList(['Нова анкета', 'Написала', 'Надіслала програму', 'Оплатив', 'Думає', 'Відмова'], true).build();
+        t.getRange(2, 9, 1000, 1).setDataValidation(rule);
+      }
+      t.appendRow([new Date(), d.name || '', d.email || '', d.phone || '', d.instagram || '', d.niche || '',
+        d.plan || '', d.source || '', 'Нова анкета', '', d.page || '']);
+      return json_({ ok: true });
+    }
     if (d.type === 'services') {
       // заявки з сайту інтенсиву і сайту послуг падають у ту саму вкладку «Анкети»
       sheet_().appendRow([
