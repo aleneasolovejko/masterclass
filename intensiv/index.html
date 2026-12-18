@@ -60,7 +60,7 @@ main,header,footer{position:relative;z-index:1}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .photo{position:relative;isolation:isolate}
 .photo:before{content:"";position:absolute;inset:-8% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(180,140,76,.38),rgba(91,21,33,.16) 55%,transparent 75%);filter:blur(18px);animation:pulse 5s ease-in-out infinite}
-.photo .frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,140,76,.55),0 30px 70px -30px rgba(91,21,33,.6)}
+.photo .frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(91,21,33,.6)}
 .photo img{display:block;width:100%;height:auto}
 .photo .scan{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(233,207,156,.9),transparent);box-shadow:0 0 14px rgba(233,207,156,.8);animation:scan 6s linear infinite;mix-blend-mode:screen}
 .photo .c{position:absolute;width:34px;height:34px;border:1.5px solid var(--gold)}
@@ -159,7 +159,7 @@ footer .logo{font-size:24px}
       <div class="meta"><span id="startL"></span><span>Група до 15 людей</span><span class="hot" id="seatsL"></span></div>
       <div class="btns"><a class="pill fill" href="#book">Забронювати місце</a><a class="pill" href="#program">Що буде на інтенсиві</a></div>
     </div>
-    <div class="photo"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="scan"></span><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
+    <div class="photo"><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="scan"></span><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
   </div>
 
   <div class="stats">
