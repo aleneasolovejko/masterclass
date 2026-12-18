@@ -11,7 +11,7 @@
 
 /* ============ НАЛАШТУВАННЯ ============ */
 const SETTINGS = {
-  ZOOM_LINK: 'ВСТАВ_СЮДИ_ПОСИЛАННЯ_НА_ZOOM',
+  ZOOM_LINK: 'https://us05web.zoom.us/j/84517934261?pwd=5DsguDbbdoL3dN0WrkgdDaSr7iC2DG.1',
   START: '2026-12-19T19:00:00+02:00',      // старт за Києвом
   DATE_TEXT: '19 грудня, субота, о 19:00 за Києвом',
   TITLE: 'Майстер-клас Alena Solovejko',
