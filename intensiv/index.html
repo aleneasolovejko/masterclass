@@ -239,6 +239,7 @@ footer .logo{font-size:24px}
     <div>
       <form id="f" novalidate>
         <div><label>Як тебе звати</label><input name="name" placeholder="Ім'я" autocomplete="given-name"></div>
+        <div><label>Email</label><input name="email" type="email" placeholder="you@gmail.com" autocomplete="email"></div>
         <div><label>Твій Instagram</label><input name="insta" placeholder="@нікнейм"></div>
         <div><label>Телефон або Telegram</label><input name="phone" placeholder="+380… або @telegram"></div>
         <div><label>Формат</label><div class="chips" id="plan"><button type="button" class="on">1 тиждень</button><button type="button">2 тижні</button><button type="button">Ще не знаю</button></div></div>
@@ -272,9 +273,9 @@ chips.forEach(b=>b.onclick=()=>pick(b.textContent));
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.plan)));
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;const v=n=>f[n].value.trim();
-  if(!v('name')||!v('insta')){$('#err').textContent='Напиши, будь ласка, імʼя та Instagram';return}
+  if(!v('name')||!/^\S+@\S+\.\S+$/.test(v('email'))||!v('insta')){$('#err').textContent='Напиши, будь ласка, імʼя, email та Instagram';return}
   $('#err').textContent='';const b=$('#go');b.disabled=true;b.textContent='Надсилаю…';
-  const d={type:'services',name:v('name'),instagram:v('insta'),phone:v('phone'),contact:v('insta')+' · '+v('phone'),email:'',niche:v('niche'),want:'Інтенсив: '+plan,task:v('niche'),page:location.href};
+  const d={name:v('name'),email:v('email'),phone:v('phone'),instagram:v('insta'),niche:v('niche'),q_expect:'Інтенсив: '+plan,page:location.href};
   try{await fetch(CONFIG.SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})}catch(_){}
   $('#book').classList.add('sent');$('#book').scrollIntoView({behavior:'smooth',block:'center'});
 });
