@@ -163,6 +163,18 @@ body{background-image:radial-gradient(rgba(176,141,87,.07) 1px,transparent 1px);
 .stats span.ok{background:#eef4e6;border-color:#c8d9b3;color:#3d5a20}
 .magic-burst{position:absolute;pointer-events:none;inset:0;overflow:hidden;border-radius:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* майстер-клас одразу після першого екрану + плашка знизу */
+.mk{margin:-26px auto 34px;max-width:760px;position:relative;z-index:2;background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:26px 26px 24px;text-align:center;box-shadow:0 24px 60px -34px rgba(61,15,23,.55)}
+.mk .ey{display:inline-block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:999px;padding:5px 14px}
+.mk h2{font-size:clamp(26px,6vw,38px);margin:14px 0 10px;line-height:1.15}
+.mk h2 em{display:block}
+.mk p{color:var(--soft);max-width:540px;margin:0 auto 18px}
+.mkbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--wine-d);color:#f3e7d6;border:1px solid rgba(227,203,152,.5);border-radius:16px;padding:10px 10px 10px 16px;font-size:14.5px;line-height:1.3;box-shadow:0 14px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1);max-width:620px;margin:0 auto}
+.mkbar.on{transform:none}
+.mkbar b{color:var(--gold-l);font-weight:400}
+.mkbar .pill{padding:10px 16px;font-size:14.5px;white-space:nowrap}
+.mkbar .x{background:none;border:0;color:#f3e7d6;opacity:.6;font-size:20px;cursor:pointer;padding:0 4px}
 </style>
 </head>
 <body>
@@ -196,11 +208,17 @@ body{background-image:radial-gradient(rgba(176,141,87,.07) 1px,transparent 1px);
     <div class="steps-mini">
       <a href="#s1">Ситуативки</a><a href="#s2">Сходи Ханта</a><a href="#s3">Теми</a><a href="#s4">Хук</a><a href="#s5">Сценарій</a><a href="#s6">Тригери</a><a href="#s7">Заклик</a><a href="#builder">✦ Конструктор</a>
     </div>
-    <div class="hero-cta"><a class="pill gold" href="#builder">Зібрати свій сценарій ✦</a></div>
+    <div class="hero-cta"><a class="pill gold" href="#builder">Зібрати свій сценарій ✦</a><a class="pill" href="../#register" style="margin:10px 0 0 8px;border:1px solid rgba(227,203,152,.6);color:#f3e7d6">Майстер-клас безкоштовно →</a></div>
   </div>
 </section>
 
 <div class="wrap">
+  <div class="mk">
+    <span class="ey">Безкоштовний майстер-клас наживо</span>
+    <h2>Перші продажі з&nbsp;блогу <em>вже через тиждень</em></h2>
+    <p>Не чекай ідеального моменту, щоб почати! У гайді сценарії, а на майстер-класі я покажу ще більше: як з того, що ти вже знаєш, зробити свій продукт і продати його через рілс</p>
+    <a class="pill fill" href="../#register">Забрати місце безкоштовно →</a>
+  </div>
   <div class="intro">
     <span class="label">Привіт, я Алена</span>
     <p>5+ років я пишу сценарії для клієнтів. Мої рілс для них набрали 8 млн+ переглядів, а один із запусків приніс $7 500 за 4 тижні.</p>
@@ -660,6 +678,15 @@ body{background-image:radial-gradient(rgba(176,141,87,.07) 1px,transparent 1px);
   document.getElementById('copy').onclick=async e=>{const t=document.getElementById('result').dataset.text||'';try{await navigator.clipboard.writeText(t);e.target.textContent='Скопійовано ✓'}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();e.target.textContent='Скопійовано ✓'}setTimeout(()=>e.target.textContent='Скопіювати сценарій',2000)};
   show(0);
 })();
+</script>
+<div class="mkbar" id="mkbar"><span><b>Майстер-клас безкоштовно</b><br>Перші продажі вже через тиждень</span><span style="display:flex;align-items:center;gap:6px"><a class="pill gold" href="../#register">Забрати місце</a><button class="x" id="mkx" aria-label="Закрити">×</button></span></div>
+<script>
+(function(){const b=document.getElementById('mkbar'),card=document.querySelector('.mk'),fin=document.querySelector('.final');let closed=false;
+try{closed=sessionStorage.getItem('mkx')==='1'}catch(_){}
+document.getElementById('mkx').onclick=()=>{closed=true;b.classList.remove('on');try{sessionStorage.setItem('mkx','1')}catch(_){}};
+const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+const upd=()=>{if(closed)return;b.classList.toggle('on',scrollY>600&&!vis(card)&&!vis(fin))};
+addEventListener('scroll',upd,{passive:true});upd();})();
 </script>
 </body>
 </html>
