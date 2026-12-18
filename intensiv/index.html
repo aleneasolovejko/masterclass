@@ -98,6 +98,41 @@ main,header,footer{position:relative;z-index:1}
 @keyframes wu{from{opacity:0;transform:translateY(24px)}}
 @media (prefers-reduced-motion:reduce){.mega *,.mega:before,.mega:after{animation:none!important}}
 .hero{padding-top:20px!important}
+
+/* ===== інтерактив і анімації ===== */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.row{cursor:pointer;transition:background .3s}
+.row:hover{background:rgba(180,140,76,.05)}
+.row .pm{position:absolute;right:4px;top:30px;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--wine);font:300 20px/1 var(--sans);transition:transform .4s,background .3s}
+.row{position:relative}
+.row.open .pm{transform:rotate(45deg);background:var(--wine);color:#fbf4ee;border-color:var(--wine)}
+.row p{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .4s}
+.row.open p{max-height:220px;opacity:1}
+.row h3{padding-right:44px}
+@media (min-width:861px){.row p{max-height:none;opacity:1}.row .pm{display:none}.row{cursor:default}}
+@media (max-width:860px){.row .pm{top:22px}.row.open p{margin-top:8px}.row:not(.open) p{margin-top:0}}
+.tap-hint{font-size:13px;color:var(--soft);margin:-18px 0 22px;display:flex;align-items:center;gap:8px}
+.tap-hint i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.6s infinite}
+@media (min-width:861px){.tap-hint{display:none}}
+.plan{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;cursor:pointer}
+.plan:hover{transform:translateY(-6px)}
+.plan.picked{border-color:var(--wine);box-shadow:0 24px 60px -30px rgba(91,21,33,.6)}
+.plan .tick{position:absolute;top:22px;right:22px;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:transparent;transition:.3s}
+.plan{position:relative}
+.plan.picked .tick{background:var(--wine);border-color:var(--wine);color:#fbf4ee}
+.who div{cursor:pointer;position:relative;padding-left:46px!important;transition:background .3s}
+.who div:before{content:"";position:absolute;left:4px;top:30px;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);transition:.3s}
+.who div.sel:before{background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23fbf4ee' stroke-width='2.2'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--wine);transform:scale(1.08)}
+.who div.sel h3{color:var(--wine)}
+.who-res{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s,margin .5s}
+.who-res.on{max-height:200px;opacity:1;margin-top:24px}
+.who-res .box{background:var(--tint);border-radius:14px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.who-res .box p{font:italic 400 22px/1.3 var(--serif);color:var(--wine)}
+.pill{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.stats b{transition:color .3s}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats div{padding:26px 18px;border-right:1px solid var(--line)}
@@ -204,6 +239,7 @@ footer .logo{font-size:24px}
       <h2>Що з тобою буде <em>за 7 днів</em></h2>
       <p class="small">Кроком за кроком, навіть якщо ти ніколи не продавала через блог</p>
     </div>
+    <p class="tap-hint"><i></i>Натискай на кожен крок, щоб побачити деталі</p>
     <div class="rows">
       <div class="row"><span class="n">01</span><h3>Створюємо твій продукт</h3><p>Розбираємо, що ти вмієш і кому це потрібно. Ти виходиш з <b>готовим продуктом і ціною</b>, який можна продавати вже зараз</p></div>
       <div class="row"><span class="n">02</span><h3>Упаковуємо профіль</h3><p>Шапка, аватар, закріплені пости й актуальні. Людина заходить з рілс і <b>одразу розуміє, що ти продаєш і як купити</b></p></div>
@@ -257,6 +293,8 @@ footer .logo{font-size:24px}
       <div><h3>Ти не знаєш, що продавати</h3><p>Є знання й досвід, але немає зрозумілого продукту</p></div>
       <div><h3>Хочеш заробляти з блогу</h3><p>І готова тиждень працювати разом зі мною, щоб побачити перші заявки</p></div>
     </div>
+    <p class="tap-hint" style="display:flex;margin:14px 0 0"><i></i>Відміть, що про тебе</p>
+    <div class="who-res" id="whoRes"><div class="box"><p id="whoTxt">Тоді цей інтенсив точно для тебе!</p><a class="pill fill" href="#book">Забронювати місце</a></div></div>
   </section>
 
   <div class="book" id="book">
@@ -309,6 +347,34 @@ $('#f').addEventListener('submit',async e=>{
   try{await fetch(CONFIG.SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})}catch(_){}
   $('#book').classList.add('sent');$('#book').scrollIntoView({behavior:'smooth',block:'center'});
 });
+/* ===== інтерактив ===== */
+(function(){
+  // поява блоків при прокрутці
+  const els=[...document.querySelectorAll('.stats>div,.sec-h,.row,.how,.plan,.who>div,.book,.note')];
+  els.forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=((i%4)*90)+'ms'});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+  els.forEach(e=>io.observe(e));
+  // лічильники цифр
+  const nums=[...document.querySelectorAll('.stats b')];
+  const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);const el=x.target,t=el.textContent,m=t.match(/[\d\s\u00a0]+/);if(!m)return;
+    const to=parseInt(m[0].replace(/\D/g,''));const pre=t.slice(0,m.index),suf=t.slice(m.index+m[0].length).replace(/^\s*/,m[0].match(/\s$/)?' ':'');const t0=performance.now();
+    const f=n=>{const q=Math.min(1,(n-t0)/1400),v=Math.round(to*(1-Math.pow(1-q,3)));el.textContent=pre+v.toLocaleString('uk-UA').replace(/\s/g,'\u00a0')+(suf?(/^\d/.test(suf)?'':'')+suf:'');if(q<1)requestAnimationFrame(f);else el.textContent=t};requestAnimationFrame(f)}),{threshold:.6});
+  nums.forEach(n=>cio.observe(n));
+  // програма: кроки відкриваються по натисканню (на телефоні)
+  document.querySelectorAll('.row').forEach((r,i)=>{const pm=document.createElement('span');pm.className='pm';pm.textContent='+';r.appendChild(pm);if(i===0)r.classList.add('open');
+    r.addEventListener('click',()=>{if(matchMedia('(min-width:861px)').matches)return;r.classList.toggle('open')})});
+  // формати: вибір картки
+  document.querySelectorAll('.plan').forEach(pl=>{const t=document.createElement('span');t.className='tick';t.textContent='✓';pl.appendChild(t);
+    pl.addEventListener('click',e=>{document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('picked',x===pl));const a=pl.querySelector('[data-plan]');
+      if(!e.target.closest('a')&&a){const chips=[...document.querySelectorAll('#plan button')];chips.forEach(b=>b.classList.toggle('on',b.textContent===a.dataset.plan));a.click()}})});
+  // для кого: відмітки
+  const who=[...document.querySelectorAll('.who>div')],res=document.getElementById('whoRes'),txt=document.getElementById('whoTxt');
+  who.forEach(w=>w.addEventListener('click',()=>{w.classList.toggle('sel');const n=who.filter(x=>x.classList.contains('sel')).length;
+    res.classList.toggle('on',n>0);txt.textContent=n>=2?'Це точно про тебе! Інтенсив для тебе':'Тоді цей інтенсив для тебе!'}));
+  // хвиля на кнопках
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pill');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');
+    s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+})();
 </script>
 </body>
 </html>
