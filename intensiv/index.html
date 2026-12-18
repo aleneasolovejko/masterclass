@@ -58,9 +58,21 @@ main,header,footer{position:relative;z-index:1}
 .meta span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .meta .hot{color:var(--wine);font-weight:400}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.photo{border-radius:220px 220px 14px 14px;overflow:hidden;background:var(--tint)}
+.photo{position:relative;isolation:isolate}
+.photo:before{content:"";position:absolute;inset:-8% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(180,140,76,.38),rgba(91,21,33,.16) 55%,transparent 75%);filter:blur(18px);animation:pulse 5s ease-in-out infinite}
+.photo .frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(180,140,76,.55),0 30px 70px -30px rgba(91,21,33,.6)}
 .photo img{display:block;width:100%;height:auto}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding-top:34px}.photo{max-width:420px;margin:0 auto}.hero p.lead{font-size:18px}}
+.photo .scan{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(233,207,156,.9),transparent);box-shadow:0 0 14px rgba(233,207,156,.8);animation:scan 6s linear infinite;mix-blend-mode:screen}
+.photo .c{position:absolute;width:34px;height:34px;border:1.5px solid var(--gold)}
+.photo .c1{top:-12px;left:-12px;border-right:0;border-bottom:0}.photo .c2{top:-12px;right:-12px;border-left:0;border-bottom:0}
+.photo .c3{bottom:-12px;left:-12px;border-right:0;border-top:0}.photo .c4{bottom:-12px;right:-12px;border-left:0;border-top:0}
+.photo .chip{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fbf4ee;padding:8px 14px;border-radius:999px;background:rgba(20,10,14,.35);border:1px solid rgba(233,207,156,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.photo .chip i{width:8px;height:8px;border-radius:50%;background:#e9cf9c;box-shadow:0 0 10px #e9cf9c;animation:blink 1.6s ease-in-out infinite}
+@keyframes scan{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes pulse{50%{opacity:.65;transform:scale(1.04)}}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.photo *,.photo:before{animation:none!important}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:34px}.photo{max-width:400px;margin:0 auto;width:calc(100% - 24px)}.hero p.lead{font-size:18px}}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats div{padding:26px 18px;border-right:1px solid var(--line)}
@@ -147,7 +159,7 @@ footer .logo{font-size:24px}
       <div class="meta"><span id="startL"></span><span>Група до 15 людей</span><span class="hot" id="seatsL"></span></div>
       <div class="btns"><a class="pill fill" href="#book">Забронювати місце</a><a class="pill" href="#program">Що буде на інтенсиві</a></div>
     </div>
-    <div class="photo"><img src="alena.jpg" alt="Alena Solovejko"></div>
+    <div class="photo"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="scan"></span><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
   </div>
 
   <div class="stats">
