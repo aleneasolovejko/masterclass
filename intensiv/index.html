@@ -26,7 +26,8 @@ const CONFIG = {
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Hand";font-display:swap;src:url(../fonts/bad-script-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Hand";font-display:swap;src:url(../fonts/bad-script-latin-400-normal.woff2) format("woff2")}
-.hand{font-family:"Hand",cursive;background:linear-gradient(100deg,#b48c4c,#e9cf9c 45%,#c9a15f 70%,#e9cf9c);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+@font-face{font-family:'Sign';src:url(../fonts/signature.woff2?v=2) format('woff2');font-display:swap}
+.hand{font-family:'Sign',cursive;font-weight:400;line-height:1;white-space:nowrap;color:#E3CB98}
 :root{--bg:#fbf9f6;--tint:#f1ece6;--ink:#21161a;--soft:#6f6266;--line:#e3dbd2;--wine:#5b1521;--gold:#b48c4c;
  --serif:"Playfair Display",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--col:max(22px,calc((100vw - 1160px)/2))}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -65,7 +66,9 @@ main,header,footer{position:relative;z-index:1}
 .photo:before{content:"";position:absolute;inset:-8% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(180,140,76,.38),rgba(91,21,33,.16) 55%,transparent 75%);filter:blur(18px);animation:pulse 5s ease-in-out infinite}
 .photo .frame{position:relative;border-radius:0;overflow:hidden;box-shadow:0 30px 70px -30px rgba(91,21,33,.6)}
 .photo img{display:block;width:100%;height:auto}
-.photo .hand{position:absolute;left:7%;top:6%;font-size:clamp(34px,5vw,52px);transform:rotate(-7deg);z-index:2;pointer-events:none}
+.photo .hand{position:absolute;left:6%;top:5%;font-size:clamp(70px,10vw,120px);transform:rotate(-6deg) scaleX(1.3);transform-origin:left center;z-index:2;pointer-events:none}
+.snd{position:absolute;right:14px;top:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(233,207,156,.55);background:rgba(20,10,14,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e9cf9c;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.snd.off{opacity:.55}
 .photo .scan{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(233,207,156,.9),transparent);box-shadow:0 0 14px rgba(233,207,156,.8);animation:scan 6s linear infinite;mix-blend-mode:screen}
 .photo .c{position:absolute;width:34px;height:34px;border:1.5px solid var(--gold)}
 .photo .c1{top:-12px;left:-12px;border-right:0;border-bottom:0}.photo .c2{top:-12px;right:-12px;border-left:0;border-bottom:0}
@@ -163,7 +166,7 @@ footer .logo{font-size:24px}
       <div class="meta"><span id="startL"></span><span>Група до 15 людей</span><span class="hot" id="seatsL"></span></div>
       <div class="btns"><a class="pill fill" href="#book">Забронювати місце</a><a class="pill" href="#program">Що буде на інтенсиві</a></div>
     </div>
-    <div class="photo"><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="hand">твій час заробляти</span><span class="scan"></span><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
+    <div class="photo"><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="hand" aria-hidden="true">your time</span><span class="scan"></span><button class="snd" id="snd" type="button" aria-label="Звук">♪</button><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
   </div>
 
   <div class="stats">
@@ -236,7 +239,7 @@ footer .logo{font-size:24px}
 
   <div class="book" id="book">
     <div>
-      <h2>Забронюй <em>своє місце</em></h2><div class="hand" style="font-size:34px;margin-top:6px;transform:rotate(-4deg);transform-origin:left">чекаю тебе в групі!</div>
+      <h2>Забронюй <em>своє місце</em></h2><div class="hand" aria-hidden="true" style="font-size:clamp(64px,9vw,110px);margin:4px 0 -10px;transform:rotate(-5deg) scaleX(1.3);transform-origin:left center">see you inside</div>
       <p class="lead">Заповни коротку анкету, і я напишу тобі в директ з програмою і вартістю</p>
       <div class="meta"><span id="startL2"></span><span id="seatsL2"></span></div>
     </div>
@@ -282,8 +285,39 @@ $('#f').addEventListener('submit',async e=>{
   const src=new URLSearchParams(location.search).get('from')||'сайт';
   const d={type:'intensive',name:v('name'),email:v('email'),phone:v('phone'),instagram:v('insta'),niche:v('niche'),plan:plan,source:src,q_expect:'Інтенсив: '+plan,page:location.href};
   try{await fetch(CONFIG.SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})}catch(_){}
-  $('#book').classList.add('sent');$('#book').scrollIntoView({behavior:'smooth',block:'center'});
+  $('#book').classList.add('sent');if(window.__chime)__chime();$('#book').scrollIntoView({behavior:'smooth',block:'center'});
 });
+/* ===== м'який саунд-дизайн: сканер на фото + кліки; звук вмикається після першого дотику ===== */
+(function(){
+  let ctx=null,on=true;try{if(localStorage.getItem('snd')==='off')on=false}catch(_){}
+  const btn=document.getElementById('snd');const sync=()=>btn.classList.toggle('off',!on);sync();
+  const A=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C()}if(ctx.state==='suspended')ctx.resume();return ctx};
+  const noise=c=>{const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+  function tick(f=2200,v=.05,len=.05){const c=A();if(!c||!on)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+len);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(g).connect(c.destination);o.start(t);o.stop(t+len+.02)}
+  function chime(){[1318.5,1760,2637].forEach((f,i)=>setTimeout(()=>tick(f,.045,.9),i*110))}
+  function scan(dur){const c=A();if(!c||!on||document.hidden)return;const t=c.currentTime;
+    const n=c.createBufferSource();n.buffer=noise(c);const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=9;
+    bp.frequency.setValueAtTime(600,t);bp.frequency.exponentialRampToValueAtTime(3200,t+dur);
+    const h=c.createOscillator();h.type='sine';h.frequency.setValueAtTime(180,t);h.frequency.linearRampToValueAtTime(240,t+dur);
+    const g=c.createGain(),gh=c.createGain();
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.4);g.gain.setValueAtTime(.018,t+dur-.5);g.gain.linearRampToValueAtTime(0,t+dur);
+    gh.gain.setValueAtTime(0,t);gh.gain.linearRampToValueAtTime(.012,t+.4);gh.gain.setValueAtTime(.012,t+dur-.5);gh.gain.linearRampToValueAtTime(0,t+dur);
+    n.connect(bp).connect(g).connect(c.destination);h.connect(gh).connect(c.destination);
+    n.start(t);n.stop(t+dur+.1);h.start(t);h.stop(t+dur+.1)}
+  // сканер звучить, коли лінія проходить по фото і фото видно на екрані
+  const sc=document.querySelector('.photo .scan');let vis=false;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.3}).observe(document.querySelector('.photo'));
+  sc.addEventListener('animationiteration',()=>{if(vis&&ctx)scan(5.2)});
+  // кліки
+  document.addEventListener('pointerdown',e=>{A();const el=e.target.closest('a,button,.chips button,input,textarea');if(!el||el===btn)return;
+    if(el.matches('input,textarea'))tick(1800,.025,.035);else tick(2300,.05,.06)},{passive:true});
+  document.addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input,textarea')&&e.key.length===1)tick(2600+Math.random()*400,.012,.025)});
+  btn.addEventListener('click',()=>{on=!on;try{localStorage.setItem('snd',on?'on':'off')}catch(_){}sync();if(on){A();tick(2300,.05,.06)}});
+  window.__chime=chime;
+})();
 </script>
 </body>
 </html>
