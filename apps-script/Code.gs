@@ -74,18 +74,14 @@ function doPost(e) {
       return json_({ ok: true });
     }
     if (d.type === 'services') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      let t = ss.getSheetByName('Заявки на послуги');
-      if (!t) {
-        t = ss.insertSheet('Заявки на послуги');
-        t.appendRow(['Дата', "Ім'я", 'Instagram / Telegram', 'Email', 'Що цікавить', 'Задача', 'Статус', 'Нотатки', 'Сторінка']);
-        t.setFrozenRows(1);
-        t.getRange(1, 1, 1, 9).setFontWeight('bold');
-        const rule = SpreadsheetApp.newDataValidation()
-          .requireValueInList(['Нова заявка', 'Написала', 'Дзвінок', 'Пропозиція', 'Оплатив', 'Відмова'], true).build();
-        t.getRange(2, 7, 1000, 1).setDataValidation(rule);
-      }
-      t.appendRow([new Date(), d.name || '', d.contact || '', d.email || '', d.want || '', d.task || '', 'Нова заявка', '', d.page || '']);
+      // заявки з сайту інтенсиву і сайту послуг падають у ту саму вкладку «Анкети»
+      sheet_().appendRow([
+        new Date(), d.name || '', d.email || '', d.phone || '', d.instagram || d.contact || '',
+        d.niche || d.task || '', d.want || '',
+        '', '', 'Заявка з сайту: ' + (d.want || ''),
+        'не треба', 'не треба',   // щоб їм не йшли нагадування про ефір майстер-класу
+        d.page || ''
+      ]);
       return json_({ ok: true });
     }
     if (d.type === 'platform' || d.type === 'platform_visit') {
