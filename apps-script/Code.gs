@@ -91,14 +91,20 @@ function doPost(e) {
       return json_({ ok: true });
     }
     if (d.type === 'services') {
-      // заявки з сайту інтенсиву і сайту послуг падають у ту саму вкладку «Анкети»
-      sheet_().appendRow([
-        new Date(), d.name || '', d.email || '', d.phone || '', d.instagram || d.contact || '',
-        d.niche || d.task || '', d.want || '',
-        '', '', 'Заявка з сайту: ' + (d.want || ''),
-        'не треба', 'не треба',   // щоб їм не йшли нагадування про ефір майстер-класу
-        d.page || ''
-      ]);
+      // заявки з сайту послуг: окрема вкладка «Послуги», без листів про майстер-клас
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let t = ss.getSheetByName('Послуги');
+      if (!t) {
+        t = ss.insertSheet('Послуги');
+        t.appendRow(['Дата', "Ім'я", 'Email', 'Телефон', 'Instagram / контакт', 'Чим займається', 'Що цікавить', 'Деталі', 'Статус', 'Нотатки', 'Сторінка']);
+        t.setFrozenRows(1);
+        t.getRange(1, 1, 1, 11).setFontWeight('bold');
+        const rule = SpreadsheetApp.newDataValidation()
+          .requireValueInList(['Нова заявка', 'Написала', 'Дзвінок', 'Пропозиція', 'Оплатив', 'Відмова'], true).build();
+        t.getRange(2, 9, 1000, 1).setDataValidation(rule);
+      }
+      t.appendRow([new Date(), d.name || '', d.email || '', d.phone || '', d.instagram || d.contact || '',
+        d.niche || '', d.want || '', d.task || '', 'Нова заявка', '', d.page || '']);
       return json_({ ok: true });
     }
     if (d.type === 'platform' || d.type === 'platform_visit') {
