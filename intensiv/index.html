@@ -24,6 +24,9 @@ const CONFIG = {
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hand";font-display:swap;src:url(../fonts/bad-script-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Hand";font-display:swap;src:url(../fonts/bad-script-latin-400-normal.woff2) format("woff2")}
+.hand{font-family:"Hand",cursive;background:linear-gradient(100deg,#b48c4c,#e9cf9c 45%,#c9a15f 70%,#e9cf9c);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
 :root{--bg:#fbf9f6;--tint:#f1ece6;--ink:#21161a;--soft:#6f6266;--line:#e3dbd2;--wine:#5b1521;--gold:#b48c4c;
  --serif:"Playfair Display",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--col:max(22px,calc((100vw - 1160px)/2))}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -60,8 +63,9 @@ main,header,footer{position:relative;z-index:1}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .photo{position:relative;isolation:isolate}
 .photo:before{content:"";position:absolute;inset:-8% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(180,140,76,.38),rgba(91,21,33,.16) 55%,transparent 75%);filter:blur(18px);animation:pulse 5s ease-in-out infinite}
-.photo .frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(91,21,33,.6)}
+.photo .frame{position:relative;border-radius:0;overflow:hidden;box-shadow:0 30px 70px -30px rgba(91,21,33,.6)}
 .photo img{display:block;width:100%;height:auto}
+.photo .hand{position:absolute;left:7%;top:6%;font-size:clamp(34px,5vw,52px);transform:rotate(-7deg);z-index:2;pointer-events:none}
 .photo .scan{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(233,207,156,.9),transparent);box-shadow:0 0 14px rgba(233,207,156,.8);animation:scan 6s linear infinite;mix-blend-mode:screen}
 .photo .c{position:absolute;width:34px;height:34px;border:1.5px solid var(--gold)}
 .photo .c1{top:-12px;left:-12px;border-right:0;border-bottom:0}.photo .c2{top:-12px;right:-12px;border-left:0;border-bottom:0}
@@ -72,7 +76,7 @@ main,header,footer{position:relative;z-index:1}
 @keyframes pulse{50%{opacity:.65;transform:scale(1.04)}}
 @keyframes blink{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.photo *,.photo:before{animation:none!important}}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:34px}.photo{max-width:400px;margin:0 auto;width:calc(100% - 24px)}.hero p.lead{font-size:18px}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:34px}.photo{margin:0 -22px;width:calc(100% + 44px);max-width:none}.photo:before{display:none}.photo .frame{box-shadow:none}.hero p.lead{font-size:18px}}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats div{padding:26px 18px;border-right:1px solid var(--line)}
@@ -159,7 +163,7 @@ footer .logo{font-size:24px}
       <div class="meta"><span id="startL"></span><span>Група до 15 людей</span><span class="hot" id="seatsL"></span></div>
       <div class="btns"><a class="pill fill" href="#book">Забронювати місце</a><a class="pill" href="#program">Що буде на інтенсиві</a></div>
     </div>
-    <div class="photo"><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="scan"></span><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
+    <div class="photo"><div class="frame"><img src="alena.jpg" alt="Alena Solovejko"><span class="hand">твій час заробляти</span><span class="scan"></span><span class="chip"><i></i>Наживо · 7 днів</span></div></div>
   </div>
 
   <div class="stats">
@@ -232,7 +236,7 @@ footer .logo{font-size:24px}
 
   <div class="book" id="book">
     <div>
-      <h2>Забронюй <em>своє місце</em></h2>
+      <h2>Забронюй <em>своє місце</em></h2><div class="hand" style="font-size:34px;margin-top:6px;transform:rotate(-4deg);transform-origin:left">чекаю тебе в групі!</div>
       <p class="lead">Заповни коротку анкету, і я напишу тобі в директ з програмою і вартістю</p>
       <div class="meta"><span id="startL2"></span><span id="seatsL2"></span></div>
     </div>
